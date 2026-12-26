@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《星布谷地》全方位交互操作指南 · 12.25全36丰饶宝箱&amp;琉璃焕彩最新纠错版</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .grid-cell { aspect-ratio: 1 / 1; }
+    .tab-nav-btn[aria-selected="true"] {
+      background-color: #4F46E5;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+    }
+    .tab-nav-btn[aria-selected="false"] {
+      background-color: transparent;
+      color: #475569;
+    }
+    .tab-nav-btn[aria-selected="false"]:hover {
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased m-0 p-0 min-h-screen flex flex-col">
+
+  <!-- 顶部吸顶导航栏 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center text-white shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.3L19.2 10l-5.3 1.9L12 17.2l-1.9-5.3L4.8 10l5.3-1.9L12 3z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">《星布谷地》全方位交互操作指南</h1>
+          <p class="text-xs text-slate-500 truncate">12.25最新同步 · 小铭同学qaQ233 全系列83期视频（公测合集32+往期51）· 36丰饶宝箱 &amp; 琉璃焕彩纠错版</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="switchTab('daily')" class="px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>今日打卡 <span id="hdr-check-count">0/24</span></span>
+        </button>
+        <a href="https://www.bilibili.com/video/BV1nj1ezbETP/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+          </svg>
+          <span>原视频 BV1nj1ezbETP</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 7大导航标签栏 -->
+    <nav class="max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label="主导航">
+      <button type="button" role="tab" aria-selected="true" data-tab="overview" onclick="switchTab('overview')" class="tab-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M14.5 9.5l-2 5-5 2 2-5 5-2z"/></svg>
+        开荒总览·选星系
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="daily" onclick="switchTab('daily')" class="tab-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        每日必做打卡
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="farming" onclick="switchTab('farming')" class="tab-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0c0-3.5 3-6 6-6 0 3.5-2.5 6-6 6zm0 0c0-3.5-3-6-6-6 0 3.5 2.5 6 6 6z"/></svg>
+        种植·果王·杂交花
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="cooking" onclick="switchTab('cooking')" class="tab-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3v7a3 3 0 003 3v8m3-18v18m6-18v7a3 3 0 01-3 3"/></svg>
+        全菜谱检索(164道)
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="map" onclick="switchTab('map')" class="tab-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+        星海旅行v4.0地图
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="social" onclick="switchTab('social')" class="tab-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-4.35-9-8.5C1.2 9.5 2.5 5.5 6 4.5c2.2-.6 4.4.4 6 2.2 1.6-1.8 3.8-2.8 6-2.2 3.5 1 4.8 5 3 8-2.5 4.15-9 8.5-9 8.5z"/></svg>
+        友邻送礼·AI社交
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="build" onclick="switchTab('build')" class="tab-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+        建造氪金·UP主83期视频
+      </button>
+    </nav>
+  </header>
+
+  <!-- Toast 提示 -->
+  <div id="global-toast" class="fixed bottom-5 right-5 z-50 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-6">
+
+    <!-- ==================== TAB 1: 开荒总览·选星系 ==================== -->
+    <section id="panel-overview" class="tab-panel space-y-6">
+
+      <!-- 深空渐变 Hero 横幅 -->
+      <div class="rounded-2xl overflow-hidden shadow-md bg-gradient-to-br from-[#0F1738] via-[#171E4F] to-[#23266B] grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-7 p-5 sm:p-8 flex flex-col justify-between gap-5">
+          <div class="space-y-3.5">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-indigo-500/30 border border-indigo-400/40 text-indigo-100 font-medium">1.0「沐雪季」12.11–2027.02.22 (73天)</span>
+              <span class="px-2.5 py-1 rounded-full bg-rose-500/30 border border-rose-400/40 text-rose-100 font-medium">🎄「星礼节」12.16–12.28</span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-500/25 border border-amber-400/40 text-amber-200 font-medium">每日 06:00 现实换日</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-medium">PC / iOS / Android 互通</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">种星人保姆级开荒操作手册</h2>
+            <p class="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">
+              整合哔哩哔哩 UP 主 <u class="decoration-indigo-300 underline-offset-4 font-semibold text-white">小铭同学qaQ233</u> 全部 83 期《星布谷地》视频（已同步 12月20–24日最新 5 期：《36个丰饶宝箱全收集》《琉璃焕彩果王》《看水花分辨品质》《首批焕彩果王》《摸花大会》）及 12.24–25 全网最新活动、雪泉4谜题与圣诞兑换码。
+            </p>
+          </div>
+
+          <!-- 4 个毛玻璃指标卡 -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 p-3">
+              <div class="text-xs text-indigo-200">12.25 最新活动节点</div>
+              <div class="text-sm font-bold text-white mt-1 leading-snug">星礼节收礼 &amp; 沐雪2卷</div>
+              <div class="text-xs text-indigo-200/80 mt-0.5">12.25–28开袜学姜饼 · 飞件箱直领10连</div>
+            </div>
+            <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 p-3">
+              <div class="text-xs text-indigo-200">露卡树毕业 &amp; 万礼馆</div>
+              <div class="text-sm font-bold text-white mt-1 leading-snug">Lv.38 毕业 · 10k上限</div>
+              <div class="text-xs text-indigo-200/80 mt-0.5">D3万礼馆升7前置 · 250券换万象花园</div>
+            </div>
+            <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 p-3">
+              <div class="text-xs text-indigo-200">12.24 琉璃焕彩 &amp; 花谱</div>
+              <div class="text-sm font-bold text-white mt-1 leading-snug">琉璃焕彩 &amp; 鲜花辟谣</div>
+              <div class="text-xs text-amber-200/95 mt-0.5 font-medium">12.24青云/蓝霜实测 · 繁殖占10/8/6上限</div>
+            </div>
+            <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 p-3">
+              <div class="text-xs text-indigo-200">12.25 全库纠错同步</div>
+              <div class="text-sm font-bold text-white mt-1 leading-snug">164全菜 · 36岛36宝箱</div>
+              <div class="text-xs text-indigo-200/80 mt-0.5">国15/国际16有效码 · 83期全收录</div>
+            </div>
+          </div>
+
+          <!-- 3 个快捷跳转按钮 -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
+            <button type="button" onclick="switchTab('daily')" class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm cursor-pointer transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              打开今日必做清单
+            </button>
+            <button type="button" onclick="switchTab('map')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+              查公测 v4.0 星海36宝箱地图
+            </button>
+            <button type="button" onclick="switchTab('cooking')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/></svg>
+              查164道全菜谱
+            </button>
+          </div>
+        </div>
+
+        <!-- 右侧星球插画 -->
+        <div class="lg:col-span-5 relative min-h-[260px] lg:min-h-full bg-[#131942]">
+          <img id="hero-planet-img" src="data:image/webp;base64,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" alt="左：禾夏星系 · 右：塔法星系" class="w-full h-full object-cover block" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-transparent px-4 py-3 text-xs text-slate-200 text-center font-medium">
+            左：清风竹影、稻香梯田的「禾夏星系」 · 右：金色草原、猴面包树的「塔法星系」
+          </div>
+        </div>
+      </div>
+
+      <!-- 新手入坑黄金四步循环 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M14.5 9.5l-2 5-5 2 2-5 5-2z"/></svg>
+              新手入坑黄金四步循环（零迷茫上手路线）
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">《星布谷地》无强制打卡日常，所有休闲生活行为都会转化为「露卡」与「络米足迹」。</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100 text-xs font-medium shrink-0">不能改系统时间跳日期</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
+            <div class="text-xs font-bold text-indigo-600">STEP 01 · 优先推主线</div>
+            <div class="text-sm font-bold text-slate-900">找大管家「莫白」解锁功能</div>
+            <p class="text-xs text-slate-600 leading-relaxed">首日跟紧莫白引导浇灌「露卡树」（公测实测首日/次日上限均为6级，第3日开至9级，第4天解高山区域与星球建设/移动房屋），逐步解锁地貌、河道与天候。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
+            <div class="text-xs font-bold text-emerald-600">STEP 02 · 囤刚需素材</div>
+            <div class="text-sm font-bold text-slate-900">矿石·陨星矿·树胶·杂草别卖光</div>
+            <p class="text-xs text-slate-600 leading-relaxed">每棵树每日砍3次（掉木材/树胶/创想卡），第3天起解锁铲4个土堆；新鱼虫各留1只捐给万象馆馆长「墨尔斯」（找墨尔斯对话还有每日问答！）。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
+            <div class="text-xs font-bold text-amber-600">STEP 03 · 种田配烹饪</div>
+            <div class="text-sm font-bold text-slate-900">问田升级 + 料理回体赚钱</div>
+            <p class="text-xs text-slate-600 leading-relaxed">回体性价比首选「和煦花果茶」(水果+鲜花省染发花)，紫鱼多吃70力「果香鱼壶」，都没有吃「肉饼蒸蛋」；赶海做「蒸海鲜」卖给格连最稳赚！</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1.5">
+            <div class="text-xs font-bold text-rose-600">STEP 04 · 航向星海与街市</div>
+            <div class="text-sm font-bold text-slate-900">次日开星海旅行 + 星空街市</div>
+            <p class="text-xs text-slate-600 leading-relaxed">第2天6:00解锁星海旅行（第2次上岛为友邻特殊岛）；闲暇去「星空街市」做右上角2个小任务、拿80果冻+50饮料与10魔术券，送礼前记得用「礼物纸」包装+1亲密！</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 双栏：开局测一测 + 9大维度对比表 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 左：互动测一测 -->
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-slate-900">✨ 开局选「禾夏」还是「塔法」？</h3>
+              <button type="button" onclick="resetQuiz()" class="text-xs text-indigo-600 hover:underline font-medium cursor-pointer shrink-0">重置选择</button>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              小铭实测结论：<strong class="text-slate-800">不用纠结！</strong>第2天解锁星海旅行后可通过地图传送门直接去另一星系海岛。唯一长期差别仅在于初始改造前的地貌与本星系专属刷生物需去好友星球，点选下方偏好测一测：
+            </p>
+
+            <div class="space-y-3 text-xs">
+              <div class="space-y-1.5">
+                <div class="font-semibold text-slate-800">1. 你更喜欢哪种初始家园视觉氛围？</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="pickQuiz(0,'hexia')" id="q-0-hexia" class="q-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium cursor-pointer text-left">🎋 清风翠竹·中式田园绿洲</button>
+                  <button type="button" onclick="pickQuiz(0,'tafa')" id="q-0-tafa" class="q-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-slate-700 font-medium cursor-pointer text-left">🏜️ 金色草原·热带旷野风情</button>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="font-semibold text-slate-800">2. 除初始友邻「云果」外，你更想先遇到谁？</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="pickQuiz(1,'hexia')" id="q-1-hexia" class="q-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium cursor-pointer text-left">🪲 热血甲虫训练师「伊佐奇」</button>
+                  <button type="button" onclick="pickQuiz(1,'tafa')" id="q-1-tafa" class="q-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-slate-700 font-medium cursor-pointer text-left">🐆 可靠荒野探险向导「萨飞里」</button>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="font-semibold text-slate-800">3. 首日开荒你更偏爱哪种特产花木？</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="pickQuiz(2,'hexia')" id="q-2-hexia" class="q-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 font-medium cursor-pointer text-left">🌾 水稻 + 李子树 + 月季/百合</button>
+                  <button type="button" onclick="pickQuiz(2,'tafa')" id="q-2-tafa" class="q-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-slate-700 font-medium cursor-pointer text-left">🌶️ 辣椒 + 芒果树 + 向日葵/帝王花</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="quiz-result" class="p-3.5 rounded-xl border-2 border-dashed border-indigo-200 bg-indigo-50/50 text-xs">
+            <div class="font-bold text-indigo-700">👆 点击上方 3 个偏好选项，立即生成你的专属落脚建议</div>
+            <div class="text-slate-500 mt-1">无论选哪个，第2天星海旅行开启后均可互通获取另一星系花木与种子！提示：星球名为词库随机组合且<strong>确认后永久无法修改</strong>（起名犹豫超 72 小时还会触发隐藏趣味彩蛋）。</div>
+          </div>
+        </div>
+
+        <!-- 右：9大维度实测对比表（已修正「清霞」） -->
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">禾夏 vs 塔法 9 大维度实测对比表</h3>
+            <span class="text-xs text-slate-400">数据来源：小铭同学qaQ233《BV1EKkrzBEoC》一图流</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-2 pr-2 font-semibold whitespace-nowrap">对比维度</th>
+                  <th class="py-2 px-2 font-bold text-emerald-700 whitespace-nowrap">🌿 禾夏星系</th>
+                  <th class="py-2 px-2 font-bold text-amber-700 whitespace-nowrap">☀️ 塔法星系</th>
+                  <th class="py-2 pl-2 font-semibold whitespace-nowrap">另一星系获取途径</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr><td class="py-2 pr-2 font-medium text-slate-500">星球外观</td><td class="py-2 px-2 font-semibold text-slate-900">翠绿田园平原</td><td class="py-2 px-2 font-semibold text-slate-900">黄绿热带草原</td><td class="py-2 pl-2 text-slate-500">去几次另一星球获对应果实</td></tr>
+                <tr><td class="py-2 pr-2 font-medium text-slate-500">前期友邻</td><td class="py-2 px-2 font-semibold text-slate-900">云果、伊佐奇</td><td class="py-2 px-2 font-semibold text-slate-900">云果、萨飞里</td><td class="py-2 pl-2 text-slate-500">星海旅行探索星屿相遇邀请</td></tr>
+                <tr><td class="py-2 pr-2 font-medium text-slate-500">特产种子</td><td class="py-2 px-2 font-semibold text-slate-900">水稻</td><td class="py-2 px-2 font-semibold text-slate-900">辣椒</td><td class="py-2 pl-2 text-slate-500">去另一星系好友家格连商店购买</td></tr>
+                <tr><td class="py-2 pr-2 font-medium text-slate-500">常驻星球花</td><td class="py-2 px-2 font-semibold text-slate-900">月季、雏菊、百合</td><td class="py-2 px-2 font-semibold text-slate-900">朱顶红、帝王花、向日葵</td><td class="py-2 pl-2 text-slate-500">去其他玩家星球格连商店购买</td></tr>
+                <tr><td class="py-2 pr-2 font-medium text-slate-500">野外植被</td><td class="py-2 px-2 font-semibold text-slate-900">灌木丛</td><td class="py-2 px-2 font-semibold text-slate-900">龙舌兰</td><td class="py-2 pl-2 text-slate-500">星海旅行直接用铲子挖回家</td></tr>
+                <tr><td class="py-2 pr-2 font-medium text-slate-500">初始果树</td><td class="py-2 px-2 font-semibold text-slate-900">李子树（掉原木）</td><td class="py-2 px-2 font-semibold text-slate-900">芒果树（掉热木）</td><td class="py-2 pl-2 text-slate-500">另一星球格连购买树苗</td></tr>
+                <tr><td class="py-2 pr-2 font-medium text-slate-500">第4天树木</td><td class="py-2 px-2 font-semibold text-slate-900">禾夏花树、杉树</td><td class="py-2 px-2 font-semibold text-slate-900">塔法花树、猴面包树</td><td class="py-2 pl-2 text-slate-500">另一星球格连购买</td></tr>
+                <tr><td class="py-2 pr-2 font-medium text-slate-500">任务服装</td><td class="py-2 px-2 font-semibold text-slate-900">4件「清霞」系列</td><td class="py-2 px-2 font-semibold text-slate-900">4件「向阳」系列</td><td class="py-2 pl-2 text-slate-500">格连商店可购买另一套</td></tr>
+                <tr><td class="py-2 pr-2 font-medium text-slate-500">露卡果实</td><td class="py-2 px-2 font-semibold text-slate-900">星星纹样</td><td class="py-2 px-2 font-semibold text-slate-900">花朵纹样</td><td class="py-2 pl-2 text-slate-500">后续完成任务可解锁另一个</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 十大必看避坑红线 -->
+      <div class="bg-white border border-rose-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-rose-700 flex items-center gap-2">
+              <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+              公测开荒十大必看避坑红线（12.25 最新辟谣纠错！）
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">含 12.23 全 36 岛丰饶宝箱首发纠正 / 2×2果王四合一 / 12.17 鲜花上限辟谣 / 枯竭真相与 BWIKI 12.24 校对，点击标记「已熟记」。</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-600 text-xs font-semibold shrink-0">已熟记 <span id="pitfall-count">0/10</span> 条</span>
+        </div>
+
+        <div id="pitfalls-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 每日必做打卡 ==================== -->
+    <section id="panel-daily" class="tab-panel hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">每日必做 24 项清单打卡器（12.25 最新同步）</h2>
+            <p class="text-xs text-slate-500 mt-0.5">每天 06:00 换日刷新，勾选自动保存。新增星礼节收礼开袜/学姜饼曲奇、看咬钩水花辨金鱼、36丰饶宝箱、沐雪第2卷提醒！</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div id="daily-prog-label" class="text-sm font-bold text-emerald-600">0 / 24 (0%)</div>
+              <div class="w-36 h-2 rounded-full bg-slate-100 overflow-hidden mt-1">
+                <div id="daily-prog-bar" class="h-full bg-emerald-500 transition-all duration-200" style="width: 0%"></div>
+              </div>
+            </div>
+            <button type="button" onclick="resetDailyChecklist()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700 cursor-pointer">全部重置</button>
+          </div>
+        </div>
+
+        <div id="daily-groups-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+      </div>
+
+      <!-- Day 1-22+ 进度时间轴 + 露卡树38级毕业与成就 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3.5">
+          <h3 class="text-base font-bold text-slate-900">📅 公测第 1 天 — 第 22+ 天核心时间轴（沐雪第2卷 / 星礼节收礼 / 38级毕业）</h3>
+          <div class="flex flex-wrap gap-1.5 text-xs" id="day-timeline-btns">
+            <button type="button" onclick="selectTimeline('d1')" data-tl="d1" class="tl-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium cursor-pointer">Day 1 露6级</button>
+            <button type="button" onclick="selectTimeline('d2')" data-tl="d2" class="tl-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium cursor-pointer">Day 2 露6·厨6·栖5</button>
+            <button type="button" onclick="selectTimeline('d3')" data-tl="d3" class="tl-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium cursor-pointer">Day 3 露9·万礼馆</button>
+            <button type="button" onclick="selectTimeline('d4')" data-tl="d4" class="tl-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium cursor-pointer">Day 4 星球建设/高山</button>
+            <button type="button" onclick="selectTimeline('d5')" data-tl="d5" class="tl-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium cursor-pointer">Day 5–7 寄售架/转盘车</button>
+            <button type="button" onclick="selectTimeline('d8')" data-tl="d8" class="tl-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium cursor-pointer">Day 8–22+ 星礼节/毕业</button>
+          </div>
+          <div id="timeline-content" class="text-xs leading-relaxed"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900">🍾 露卡树 Lv.5→38 毕业路线 &amp; 79 项成就</h3>
+            <span class="text-xs text-slate-400">BV1xoCUz6Ej3 · BV1nvUhz8EUm</span>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed"><strong>核心节点：</strong><code>Lv.5 天气</code> → <code>Lv.23 地形编辑</code> → <code>Lv.29 满耕地</code> → <code>Lv.31 10友邻上限</code> → <code>Lv.38 满级毕业</code>（最后2级卡 <strong>75 露卡瓶</strong>；公测主线完结多给露卡，比三测早约1周！）：</p>
+          <div class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><strong class="text-amber-700">速拿露卡瓶必做（常驻 79 成就）：</strong><code>拜访的心意</code>（送好友礼盒 3/15/30 次 = <strong>150 杂草拿 6 露卡瓶</strong>）、<code>招待的心意</code>（上架见面礼 3/6/15 次）、<code>除草的大师</code>（20/70/150/250/400）、<code>飞流星捕手</code>（6/12/24）、<code>祈愿流星雨</code>、<code>漂流打捞员</code>（2/10/20）、<code>菜市操盘手</code>（他星卖菜 200/500/1000）。</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><strong class="text-indigo-700">行为彩蛋类（9 项隐藏）：</strong>体力耗尽晕厥、凌晨 2 点后不睡触发疲惫彩蛋（次日回 50% 体力）、连续触发特定天气/流星互动、起名耗时 &gt;72h 等。</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><strong class="text-emerald-700">稀有生物与图鉴：</strong><code>捕获红月雷龙</code>、<code>捕获曙凤蝶</code>、<code>捕捉深海珊瑚蟹</code>、<code>遇见特等虫·海·鱼</code>，以及万象馆捐赠与简单/招牌/宴客菜里程碑。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 种植·果王·杂交花 ==================== -->
+    <section id="panel-farming" class="tab-panel hidden space-y-6">
+      <!-- 梦幻果王 & 焕彩果王布局模拟器 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">九宫格变异实验室：丰硕 · 奇异 · 梦幻果王 · 焕彩果王</h2>
+            <p class="text-xs text-slate-500 mt-0.5">问田收获超出当前等级部分不结转！实操：选铲子按 <kbd class="px-1 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700 font-mono">T</kbd> 键开<strong>精准种植</strong>；水桶水量无限（初 3 格/升级 6 格，雨天免浇）；稻草人监控半径 <strong>30 格</strong>；初期耕地 35/60 格靠露卡树扩容。</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button type="button" onclick="setFarmMode('abundant')" data-fm="abundant" class="fm-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium cursor-pointer">1. 刷丰硕作物 (3×3)</button>
+          <button type="button" onclick="setFarmMode('exotic')" data-fm="exotic" class="fm-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium cursor-pointer">2. 刷奇异作物 (3×3)</button>
+          <button type="button" onclick="setFarmMode('dual')" data-fm="dual" class="fm-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium cursor-pointer">3. 养肝5+3双刷 (3×3)</button>
+          <button type="button" onclick="setFarmMode('king')" data-fm="king" class="fm-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium cursor-pointer">4. 梦幻果王合成 (问田6级)</button>
+          <button type="button" onclick="setFarmMode('rainbow')" data-fm="rainbow" class="fm-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium cursor-pointer">5. 焕彩果王规划 (问田12级)</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+          <div class="md:col-span-5 p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center">
+            <div id="farm-grid" class="grid gap-1.5 w-full max-w-[280px]"></div>
+            <div id="farm-legend" class="flex flex-wrap justify-center gap-1.5 mt-3 text-xs text-slate-600"></div>
+          </div>
+          <div class="md:col-span-7 space-y-3">
+            <div id="farm-explain" class="space-y-2.5 text-xs leading-relaxed"></div>
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs space-y-1.5">
+              <div class="font-bold text-amber-800">🧪 第2天解锁「配肥桶」配方与问田（问苗）等级效果（有完成时间，非每天一次）：</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-amber-900">
+                <div class="p-2 rounded-lg bg-white border border-amber-100"><strong>问田 2 级 · 硕果累累肥</strong><br/>提高产出多果实与丰硕株概率</div>
+                <div class="p-2 rounded-lg bg-white border border-amber-100"><strong>问田 3 级 · 精品提质肥</strong><br/>提高高星/奇异/高品质概率</div>
+                <div class="p-2 rounded-lg bg-white border border-amber-100"><strong>问田 5 级 · 速生促根肥</strong><br/>缩短生长时间（1天小麦无效）</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-900 leading-relaxed">
+              <strong>🍇 紫色水果烹饪必看（12.11 实测）：</strong>菜谱中要求的「紫色水果」<strong>必须通过农田种出丰硕/奇异的火龙果、草莓、菠萝、甜瓜或蓝莓</strong>，果树上摘的普通水果无效！其中蓝莓已随 12.11 沐雪季②雪莓屿上线。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 13种鲜花杂交(48配方)与染剂 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <h3 class="text-base font-bold text-slate-900">13 种花卉杂交全公式（48组 · 12.17 辟谣勘误版）</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-600 text-xs font-semibold">蓝采7次 · 紫6次 · 金5次退化</span>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs text-slate-700 leading-relaxed space-y-1">
+            <div><strong>冲金花优先级（BV1RymRzmEE4）：</strong><strong>冰凌花 &gt; 大花马齿苋 &gt; 紫罗兰 ≈ 风铃草 &gt; 美人蕉</strong>（马齿苋<strong>黄7围1奶桃</strong>效率高于奶桃自交，8朵全浇水！）；星空街市找<strong>「妮妙」10金花换1个180星果「魔发泡泡」</strong>（月2次）。</div>
+            <div><strong>【12.17 重大辟谣】繁殖复制同样占上限！</strong>每日独立上限<strong>蓝 10 / 紫 8 / 金 6</strong>（<strong>杂交失败复制出的蓝紫花同样消耗共用额度！</strong>拿到星海花后立刻停种初始星球花）；4好友浇水+空1行；<strong>带幼苗图标路面及满负载不挡杂交</strong>。</div>
+          </div>
+          <div id="flower-cat-btns" class="flex flex-wrap gap-1.5 text-xs"></div>
+          <div id="flowers-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+          <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2.5">7 大色系鲜花染剂配方（各需 30 朵）</h3>
+          <div id="dyes-list" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- 12.17 更新：鲜花杂交隐藏机制与 QA v1.1 辟谣速查 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">📘 鲜花杂交隐藏机制与 QA v1.1 速查（12.17 勘误修改 Q5）</h3>
+            <p class="text-xs text-slate-500">整理自小铭同学qaQ233《BV1RymRzmEE4》《BV17bCvzpEK6》《BV1x6C6zJE21》及《鲜花杂交常见QA v1.1》</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium shrink-0">12.17 辟谣更新</span>
+        </div>
+        <div id="flower-qa-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- 鲜花杂交星蓝图一键摆放码 (24组) -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">💠 鲜花杂交「星蓝图」一键摆放码（国服 CN · 24 组抄作业）</h3>
+            <p class="text-xs text-slate-500">含 10 组大花马齿苋速出金花（BV1x6C6zJE21 置顶；9:3 蓝图码已核实无误，采摘花朵后再导入）+ 14 组常驻通用模型（BV1zrkUzoE59）</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 text-xs font-medium shrink-0">点击复制国服蓝图码</span>
+        </div>
+        <div id="bp-cat-btns" class="flex flex-wrap gap-1.5 text-xs"></div>
+        <div id="flower-blueprints-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 全菜谱检索(164道) ==================== -->
+    <section id="panel-cooking" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1">
+          <div class="font-bold text-indigo-600">📈 首做经验 &amp; 4阶熟练度（BV1gjCCzYExg QA v1.1）</div>
+          <p class="text-slate-600 leading-relaxed">首做新菜得 <strong>蓝10/紫25/金50</strong> 经验（日限100重复经验：蓝1/紫4/金10）。熟练4阶：入门1.0x→掌握(5次)1.1x→熟练(+20次)1.15x→<strong>完美(+25次)1.2x发光且100%不失败</strong>！</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1">
+          <div class="font-bold text-emerald-600">💰 随身食物 &amp; 奇迹盛宴 80–100 道爆率</div>
+          <p class="text-slate-600 leading-relaxed">赚钱首选蒸海鲜；回体首选和煦花果茶/果香鱼壶/肉饼蒸蛋，可放<strong>「随身食物」栏自动吃</strong>（至「很饱」停）。<strong>4级起可触发 +180 力奇迹盛宴</strong>（完美+9级均<strong>80–100道出1</strong>·售200）。</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1">
+          <div class="font-bold text-amber-600">⚠️ 食材分类三大避坑 &amp; 紫色水果</div>
+          <p class="text-slate-600 leading-relaxed"><strong>①「虾」不含龙虾</strong>（金虾用彩虹螳螂虾）；<strong>②「海鲜」不含鱼类</strong>（仅海岸生物）；<strong>③榨汁机紫/金什锦饮仅限生物贝类</strong>（椰子螺/汉堡贝/心鸟蛤等）+白花。紫水果须田种丰硕/奇异。</p>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">全菜谱配方交互检索引擎（12.20 全量校对 · 烹饪 1–9 级+秘制共 164 道）</h2>
+            <p id="recipe-stats" class="text-xs text-slate-500">加载中...</p>
+          </div>
+          <input id="r-search" type="text" placeholder="搜索菜名、食材、特效（如 蒸海鲜、果香鱼壶、敲伐、茄鲞）..." class="w-full sm:w-72 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-xs">
+          <select id="r-cat" class="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">
+            <option value="all">全部 164 道菜谱</option>
+            <option value="Lv.1">1级简单菜 (5)</option>
+            <option value="Lv.2">2级简单菜 (9)</option>
+            <option value="Lv.3">3级简单菜 (12)</option>
+            <option value="Lv.4">4级简单菜 (18)</option>
+            <option value="Lv.5">5级招牌菜 (16)</option>
+            <option value="Lv.6">6级招牌菜 (16)</option>
+            <option value="Lv.7">7级招牌菜 (11)</option>
+            <option value="Lv.8">8级宴客菜 (15)</option>
+            <option value="Lv.9">9级金色宴客菜 (17)</option>
+            <option value="自由什锦">自由什锦系列 (9)</option>
+            <option value="秘制">秘制菜·友邻/生日/节日 (25)</option>
+            <option value="奇迹盛宴">奇迹盛宴 (8 · +180力)</option>
+            <option value="失败保底">神秘菜肴·失败保底 (3)</option>
+          </select>
+          <select id="r-tool" class="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">
+            <option value="all">全部厨具</option>
+            <option value="煮锅">煮锅</option>
+            <option value="烤箱">烤箱</option>
+            <option value="榨汁机">榨汁机</option>
+          </select>
+          <select id="r-filter" class="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">
+            <option value="all">全部功能用途</option>
+            <option value="money">开荒赚钱/高性价比回体</option>
+            <option value="buff">附带采集/钓鱼/敲伐/潜行Buff</option>
+            <option value="high">高回体（≥100体力）</option>
+          </select>
+        </div>
+
+        <div id="recipes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[500px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 星海旅行v4.0地图 ==================== -->
+    <section id="panel-map" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="p-3.5 rounded-2xl bg-white border border-rose-200 shadow-sm space-y-1">
+          <div class="font-bold text-rose-600">✅ 12.23 弹幕勘误：无 7/8 次硬保底！枯竭直返</div>
+          <p class="text-slate-600 leading-relaxed">首访必常规，重访随机出丰富/丰饶（<strong>UP实测最多重访第10次才出，无硬保底！</strong>）。「枯竭」仅限当次铲植，再登岛即回满；遇友邻生物事件<strong>先抓完固有生物再开事件</strong>。</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-white border border-amber-200 shadow-sm space-y-1">
+          <div class="font-bold text-amber-700">❄️ 单一 7 生物丰饶岛 &amp; 沐雪攻略（BV1syUTzKEC2）</div>
+          <p class="text-slate-600 leading-relaxed"><strong>冲48种限时称号避开双生物混合岛：</strong>昆虫<strong>③田园/⑩雪原</strong>、海鱼<strong>⑤路之</strong>、河鱼<strong>⑥小湖</strong>、海鲜<strong>⑧海滩/⑪龙虾(含2%第4级·21次保底)</strong>。刷冰凌花+蓝莓去②雪莓屿，⑩雪原屿草垛苹果树间点「脱离」卡对岸！</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-white border border-indigo-200 shadow-sm space-y-1">
+          <div class="font-bold text-indigo-600">⚓ 全 36 岛丰饶宝箱 &amp; 专属生物勘误（BV1kxUSzEEzB）</div>
+          <p class="text-slate-600 leading-relaxed"><strong>推翻旧14宝箱结论！</strong>全 36 岛均有 1 次性宝箱：禾夏12拾穗卡+塔法12向日葵卡+沐雪8挂画卡(+4无卡，全掉红白冰凌花种各5，⑪龙虾疑似Bug)。<strong>专属速查：</strong><code>费氏舌鳎</code>仅禾夏⑤竹夜、<code>七彩水晶旗</code>在塔法1/3/5/8。</p>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">公测星海旅行 v4.0 全 36 岛 · 36 丰饶宝箱(32创想卡) + 专属生物 + 11岛解谜</h2>
+            <p class="text-xs text-slate-500">⑨–⑫为「进阶岛屿」（需先去过 8 座不同岛解锁）；点击「🎁 丰饶宝箱」「📜 丰饶创想卡」「🖼️ 沐雪挂画」「🐟 专属生物」「🧩 星屿解谜」一键高亮。</p>
+          </div>
+          <select id="m-zone" class="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <option value="all">全部三大片区（36座）</option>
+            <option value="禾夏v4.0">禾夏星海 v4.0（12座·12宝箱·⑨-⑫进阶）</option>
+            <option value="塔法v4.0">塔法星海 v4.0（12座·12宝箱·⑨-⑫进阶）</option>
+            <option value="沐雪v4.0">沐雪季星海 v4.0（12座·12宝箱/8挂画·⑨-⑫进阶）</option>
+          </select>
+        </div>
+
+        <div id="m-tags" class="flex flex-wrap gap-1.5 text-xs"></div>
+        <div id="m-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[500px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: 友邻送礼·AI社交 ==================== -->
+    <section id="panel-social" class="tab-panel hidden space-y-5">
+      <!-- 社交技巧与好感/杂草/转盘车速查横条 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="p-3.5 rounded-2xl bg-white border border-indigo-200 shadow-sm space-y-1">
+          <div class="font-bold text-indigo-700">🎀 好感焚诀 · 闲聊+2 / 礼物纸+1 / 家装+5</div>
+          <p class="text-slate-600">送礼前用<strong>礼物纸(10杂草)</strong>包装可再+1(最爱红标最高+4)；小栖地+3、米友家装+5(基础装完有<strong>5天CD</strong>)；星海偶遇已入住友邻<strong>不占新坑位</strong>，送家具可收随机回礼刷图鉴！</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-white border border-emerald-200 shadow-sm space-y-1">
+          <div class="font-bold text-emerald-700">🌿 150 杂草 = 6 露卡 · 墨尔斯 &amp; 万礼馆</div>
+          <p class="text-slate-600">5杂草做1礼盒，<strong>30个=6露卡瓶</strong>；<strong>墨尔斯不可送礼</strong>(可换装)，每日生态问答答错可重选，12.8生日领蛋糕；万礼馆先攒<strong>250礼券换「万象花园」套组领300足迹</strong>，别忘点图鉴礼盒领叶脉工具！</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50/30 border border-amber-200 shadow-sm space-y-1">
+          <div class="font-bold text-amber-700">🎡 转盘车 3 券 · 站牌权限与备用背包</div>
+          <p class="text-slate-600">转盘车日白赚<strong>3券</strong>（留步甲虫与三色锦鲤防卡任务）；单星最多<strong>7访客</strong>，站牌可设采集/见面礼权限，获权开<strong>备用背包</strong>离岛转入（<strong>有访客无法建造/装修不接待</strong>）。</p>
+        </div>
+      </div>
+
+      <!-- 送礼反查器 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">🎁 送礼反查器与防拒收检索（仅限白天赠礼）</h2>
+            <p class="text-xs text-slate-500">输入手头多余道具或颜色/材质（如 鱼、黑色、甲虫、金属、苹果、杂草），立刻查出该送谁、千万别送谁！</p>
+          </div>
+          <input id="gift-search" type="text" placeholder="输入道具或标签（如 鱼、黑色、苹果）..." class="w-full sm:w-64 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 text-xs" id="gift-quick-tags"></div>
+        <div id="gift-reverse-result" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+
+      <!-- 13位友邻与核心NPC图鉴 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">全友邻（含生日/专属功能 · BWIKI 12.11 精确偏好校对版）档案图鉴</h3>
+            <p class="text-[11px] text-rose-600 font-medium mt-0.5">⚠️ 沐雪季限定友邻（鹤玉/绵朵莉/热贝尔）须在 2027.02.22 前完成 2 次相遇并升至亲密度 ≥2 级，否则季末告别后无法邀入住！</p>
+          </div>
+          <span class="text-xs text-slate-500">1级加联系 · 3级邀入住 · 6级米友家装 · 8级专属称号</span>
+        </div>
+        <div id="neighbors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- 友邻房屋升级材料一图流 + 亲密度8级 & 同行羁绊 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">🏡 友邻房屋升级材料（入住第 4 天触发）</h3>
+              <p class="text-xs text-slate-500">莫白「房屋服务」领单→友邻门边「共建箱」投料→次日 06:00 建成（寒松木在沐雪④雪泉/⑦松泉屿）</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-medium">BV1a2CtzoEEe</span>
+          </div>
+          <div id="house-upgrades-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="space-y-2.5">
+            <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">💞 亲密度 1–8 级解锁阶段</h3>
+            <div id="intimacy-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+          <div class="space-y-2.5">
+            <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">✨ 同行羁绊 & 6 级定居强化（参考二测记录）</h3>
+            <div id="bonds-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12.11 新增：好感度分值明细 & 9位友邻小栖地家具清单 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <h3 class="text-base font-bold text-slate-900">💖 好感度获取分值速查表</h3>
+            <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 text-xs font-medium">BV1a2CtzoEEe</span>
+          </div>
+          <div id="affinity-points-grid" class="space-y-2"></div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">🏕️ 9 位友邻「小栖地」家具与来源速查</h3>
+              <p class="text-xs text-slate-500">摆齐互动固定 +3 亲密 · 提前在格连商店与【备忘所需】留货</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium">9位友邻全表</span>
+          </div>
+          <div id="habitat-req-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: 建造氪金·UP主83期视频 ==================== -->
+    <section id="panel-build" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 房屋升级与第4/8天星球建设 -->
+        <div class="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3.5">
+          <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2.5">🏡 四阶房屋 · 区域负荷 10,000 &amp; 四栖渔场/看水花辨金鱼</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>1阶·迷你小瓦屋</strong><div class="text-indigo-600 font-bold mt-0.5">1,200 碎钱 · 室内8×8</div></div>
+            <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200"><strong>2阶·标致小房屋（必升刚需！）</strong><div class="text-indigo-700 font-bold mt-0.5">5,000 碎钱 · 影响D8-9主线</div></div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>3阶·明净小房屋（非刚需）</strong><div class="text-amber-600 font-bold mt-0.5">50,000 碎钱 · 室内2房</div></div>
+            <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200"><strong>4阶·温馨大别墅（公测降价·非刚需）</strong><div class="text-emerald-700 font-bold mt-0.5">100,000 (10w) 碎钱 · 室内3房（三测15w-20w）</div></div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+            <div><strong>负荷上限 10,000 &amp; 铺路地形（OutputLag 12.13）：</strong>单区负荷上限 <code>10,000</code>（耕地≈200/格、树≈400），<strong>大农田务必建在 4 区交界十字角</strong>分摊负荷！无需等D4即可用滚筒刷铺路；悬崖每升3层内缩1格，瀑布须2层+悬崖中段，气象钟可调 <code>05:00–23:00</code>。</div>
+            <div><strong>四栖循环渔场 &amp; 钓鱼看水花（BV144mfz1Egn / BV1u1UozUE8s）：</strong>填平旧河留 <code>6×6</code> 池（走离13格刷新）；<strong>底草=1层、友邻中心=2层、山地湖/山地虫=3层+</strong>，瀑布下须7格水。<strong>勘误：</strong><code>巨骨舌鱼</code>在<strong>塔法河流</strong>、<code>海草龙鱼</code>在<strong>塔法夜晚近海(小影)</strong>！<strong>12.21钓鱼口诀：</strong>咬钩瞬间爆<strong>高频大量水花=金鱼</strong>（仅<code>花尾燕魟</code>例外为常规水花），鱼扑腾即松手，仅<strong>鳇鱼/鳄雀鳝/巨骨舌鱼</strong>三大鱼真秒断线（金鳟红鲑较慢）。</div>
+          </div>
+        </div>
+
+        <!-- 官方1.0沐雪季旅行季卡 + 星礼节 + 双服兑换码 -->
+        <div class="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">🎫 沐雪季 / 星礼节规则 &amp; 双服兑换码一键复制</h3>
+              <p class="text-[11px] text-rose-600 font-medium mt-0.5">⚠️ 国服(15组)与国际服(16组)不互通 · 已剔除 9T7BHKY6WLQD(12.24) / 8BPTGJZNWM8Z(12.17) 过期码</p>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs shrink-0">
+              <button type="button" id="redeem-srv-cn" onclick="setRedeemServer('cn')" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-semibold cursor-pointer">国服 (15组)</button>
+              <button type="button" id="redeem-srv-global" onclick="setRedeemServer('global')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-medium cursor-pointer">国际服 (16组·含圣诞新码)</button>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs text-slate-700 leading-relaxed space-y-1">
+            <div><strong>🎁 全服免码直领（App Store 榜首十连赠礼）：</strong><strong>2027.01.05 23:59 前注册</strong>并解锁飞件箱直领 <strong>奇物海哨 ×10</strong>（与兑换码独立叠加）；活动中心「发现」点官方社媒图标另领 <strong>30–45 露芽</strong>！国际服支持官网 <code>planet.hoyoverse.com</code> 网页兑换，圣诞新码 <code>PEPXMAS1225</code> 至 12.31 截止。</div>
+            <div><strong>❄️ 沐雪季（12.11–2027.02.22）：</strong>国服季卡 ¥68 / 奇遇 ¥98。故事<strong>每周三 06:00 更 1 卷</strong>（共 6 卷，每卷 +10 雪泉阿奇宝；12.23 第 2 卷已开+雪泉4谜题）。3位限定友邻纪念礼各得1<strong>「奇迹星铃」</strong>换3件奇遇纪念礼；集齐48生物得<strong>「万象之书」</strong>与<strong>「风雪无阻的探索者」</strong>。</div>
+            <div><strong>🎄 星礼节收礼 &amp; 跨年预告：</strong><strong>12.25 06:00 – 12.28 05:59</strong> 开「星礼交换袜」收礼+找莫白学<strong>「姜饼曲奇」</strong>+清空电视购节日限定（不可喜爱保存）；「好星友」&amp;「转转乐」<code>12.25 10:00</code> 已截止；<strong>「烟火迎新年」12.31–2027.01.04 接档</strong>！双人季卡<span class="text-rose-700 font-semibold">严禁私下买副卡防退款扣露芽！</span></div>
+          </div>
+          <div id="build-codes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs max-h-[260px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- 12.6 新增：需要注意购买的小栖地家具(省流) -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">🛋️ 需要注意购买的小栖地家具（省流 · 一图流）</h3>
+            <p class="text-xs text-slate-500">有稳定获取途径的家具未列入；标橙色项在三测中后续可通过任务获取；八级公测暂未升到。</p>
+          </div>
+          <span class="text-xs text-indigo-600 font-medium">数据整理 BY 小铭同学qaQ233</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900 border-b border-slate-200 pb-1">四级小栖地</div>
+            <ul class="space-y-1 text-amber-700 font-medium">
+              <li>• 绿色街心遮阳伞（任务可得）</li>
+              <li>• 条纹沙滩躺椅（任务可得）</li>
+              <li>• 简易火盆架（任务可得）</li>
+              <li>• 旧时街区电线杆（任务可得）</li>
+              <li>• 框式车站信息牌（任务可得）</li>
+              <li>• 红色复古邮箱（任务可得）</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900 border-b border-slate-200 pb-1">五级小栖地</div>
+            <ul class="space-y-1 text-slate-700">
+              <li>• 任意浴缸</li>
+              <li>• 沐芒香波篮</li>
+              <li>• 任意置物架</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900 border-b border-slate-200 pb-1">六级小栖地</div>
+            <ul class="space-y-1 text-slate-700">
+              <li>• 任意电脑</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900 border-b border-slate-200 pb-1">七级小栖地</div>
+            <ul class="space-y-1 text-slate-700">
+              <li>• 街角候车亭 · 街巷铁垃圾桶</li>
+              <li>• 施工手推车 · 施工围栏×2</li>
+              <li>• 施工板材 · 施工沙堆</li>
+              <li>• 施工粉刷工具 · 施工墙砖堆</li>
+              <li>• 施工材料堆 · 施工置物架</li>
+              <li>• 羽笔星空书 · 小星球研究仪 · 观穹望远镜</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-rose-200 space-y-1.5">
+            <div class="font-bold text-rose-700 border-b border-rose-100 pb-1">八级（公测未升到）</div>
+            <ul class="space-y-1 text-slate-700">
+              <li>• 超市冰柜 / 饮料柜 / 货架</li>
+              <li>• 超市柜台 / 收银机 / 购物篮架×2</li>
+              <li>• 超市自助结账机 · 藤编置物筐</li>
+              <li>• 拾穗丰收谷仓 · 金秋芦苇丛</li>
+              <li>• 拾穗麦草花束 · 收获蔬菜篮</li>
+              <li>• 巨型作物展雕像</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- UP主 83 期全视频档案库 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">📺 小铭同学qaQ233《星布谷地》双合集全部 83 期视频档案库</h2>
+            <p id="v-stats" class="text-xs text-slate-500">收录 2025.11 首测至 2026.12.24 公测全系列（公测攻略合集 32 期 + 往期系列 51 期 · 已同步至 2026-12-25）</p>
+          </div>
+          <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+            <select id="v-phase" class="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700">
+              <option value="all">全部 83 期</option>
+              <option value="公测开服实况">公测开服实况（12.4–12.24 · 32期）</option>
+              <option value="公测保姆级指南">公测保姆级指南系列</option>
+              <option value="三测连接测试">三测（连接测试）</option>
+              <option value="二测">二测前瞻与实况</option>
+              <option value="一测首测">一测首测体验</option>
+            </select>
+            <input id="v-search" type="text" placeholder="搜索视频标题、BV号、内容..." class="flex-1 sm:w-60 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-indigo-500" />
+          </div>
+        </div>
+        <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[520px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部栏 -->
+  <footer class="bg-white border-t border-slate-200 mt-8">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-700">核心参考资料来源（12.25 全网逐字校对 · 沐雪季第2卷 &amp; 星礼节收礼版）：</strong>
+        小铭同学qaQ233 全部83期视频（公测合集32期+往期51期，含12.20–24最新5期：36丰饶宝箱全收集/琉璃焕彩果王/看水花辨金鱼）· 官方《沐雪季/星礼节说明》· BWIKI《星布谷地》(12.24) · OutputLag / 木木攻略站 / HoYoLAB / GameWith / MeowDB (12.24–25 交叉核对)
+      </div>
+      <div class="shrink-0 text-slate-400">本地打卡进度自动保存在当前浏览器中</div>
+    </div>
+  </footer>
+
+  <script>
+    // ================= 1. 核心数据库 =================
+    const PITFALLS = [
+      { no: "01", title: "问田（问苗）收获数超额不结转", desc: "问田调整升级所需的收获作物数量，超出当前等级要求的部分不会累计到下一阶段！达标后先提交升级再收菜。" },
+      { no: "02", title: "烹饪经验满额不累计下一级", desc: "12.6实测：第5天才能把菜肴熟练度升到3级（烹饪7级硬条件）；未达晋升条件时经验满额不会累计到下一级，前5天别解锁过多新菜谱！" },
+      { no: "03", title: "变异作物禁采摘 · 2×2 四合一合果王", desc: "直接按「采摘」会消耗掉丰硕/奇异作物！留在地里直接在其旁边补种 2 株同种幼苗凑相邻 2×2（或三排交错阵凑10组），如需挪位置务必用「铲子」整株挖起（按T开精准种植）。" },
+      { no: "04", title: "种树间隔至少留 2~3 格", desc: "树苗种得太密集会导致生长两天后无法长成大树，且严重遮挡后续摇树和砍树视野。" },
+      { no: "05", title: "杂草与矿木树脂切勿卖光（150杂草=6露卡）", desc: "杂草、矿石、陨星矿、树胶是主线与制作家具的高频刚需！150杂草做30个友情礼盒可拿6个露卡瓶（礼物纸需10杂草、绵朵莉最爱杂草）；第3天起铲4个土堆；记得留1只三色锦鲤（禾夏全天河鱼）与1只步甲虫防卡伊佐奇支线及合照任务，新鱼虫各留1只捐给墨尔斯。" },
+      { no: "06", title: "送礼限白天且礼物纸包装 +1 亲密", desc: "夜晚友邻休息无法送礼，反感物会被拒收退回！用「礼物纸」(10杂草)包装再送额外 +1 亲密（最爱红标最高+4），首次闲聊固定 +2。" },
+      { no: "07", title: "【12.23首发纠正】全 36 岛均有丰饶宝箱 & 枯竭真相", desc: "推翻旧14宝箱认知！首次登岛必常规，重访随机刷丰富/丰饶（弹幕勘误：无7/8次硬保底，实测最多10次才出！）；全 36 座星屿均有一次性丰饶宝箱（共32张创想卡 + 沐雪12岛全掉红白冰凌花种各5，⑪龙虾屿疑似不刷Bug）。「枯竭」仅限当次铲植（无需种回直返航）；遇友邻收集事件先抓完固有生物再开事件！" },
+      { no: "08", title: "电视购盲盒阶梯涨价陷阱", desc: "络米电视购盲盒每日第1个1,500足迹，第2个涨至2,500，第3个变3,000！收集党每天只买第1个最划算。" },
+      { no: "09", title: "仅 5k 房屋是刚需，公测大别墅降至 10w", desc: "仅 5,000 碎钱升房影响第8天主线（3阶5w、4阶大别墅公测已降至10w，三测15-20w，均非刚需）；热木(15+)与石英别乱耗；另注意第4天开山后海滩扩大但海鲜总刷新近似恒定、点位变分散，纯赶海流可酌情把握开山节奏。" },
+      { no: "10", title: "【12.17辟谣】蓝紫繁殖同样占上限！停种初始花", desc: "常驻6种初始花最高仅紫色！BV1RymRzmEE4 实测辟谣：杂交失败复制出的蓝紫花同样占用每日上限（蓝10/紫8/金6）！拿到星海花后立刻停种初始星球花；马齿苋黄7围1效率高于奶桃自交（8朵全浇水）；星空街市妮妙10金花换1魔发泡泡（月2次）；蓝7/紫6/金5采摘即退化。" }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      // Group 1: 每日采集与资源 (6)
+      { id: "c01", group: "一、每日 06:00 零体力与采集必做", tag: "流星", title: "捕捉 3 颗飞流星 + 拾取 1 颗漂流星", desc: "开启获得碎石、创想卡、菜谱或家具，每日固定刷新。" },
+      { id: "c02", group: "一、每日 06:00 零体力与采集必做", tag: "土堆", title: "铲 4 个土堆（第 3 天解锁）", desc: "12.6最新发现：土堆第3天开放，每日刷新4个（有人刷3个），别漏铲！" },
+      { id: "c03", group: "一、每日 06:00 零体力与采集必做", tag: "矿木", title: "敲矿石 + 树木每棵砍 3 次（拿创想卡）", desc: "囤矿石、杂草、蘑菇、树胶；砍树每天稳定给几张创想卡。" },
+      { id: "c04", group: "一、每日 06:00 零体力与采集必做", tag: "金鱼", title: "看咬钩高频水花辨金鱼 + 焕彩生物批量替换", desc: "BV1u1UozUE8s：金鱼咬钩瞬间爆高频大量水花(花尾燕魟除外)，扑腾即松手，仅鳇鱼/鳄雀鳝/巨骨舌鱼秒断线！焕彩抓到即去展缸批量替换；留1三色锦鲤与步甲虫。" },
+      { id: "c05", group: "一、每日 06:00 零体力与采集必做", tag: "雪天", title: "堆雪人每日 3 次 + 铲小雪堆（露卡树5级开天气）", desc: "露卡树5级解锁天气后才会下雪；每个雪天最多堆3个雪人得纯白雪花（小雪人同样给1朵无需滚巨大球，避开铺路砖和沙滩），铲小雪堆得雪晶。" },
+      { id: "c06", group: "一、每日 06:00 零体力与采集必做", tag: "问答", title: "墨尔斯每日生态问答 + 万礼馆礼券/图鉴礼盒", desc: "问答答错可无限重试白拿万象礼券；点开万象图鉴各分类礼盒领礼券/叶脉工具；万礼馆先攒250券换「万象花园」套组领300足迹！" },
+      // Group 2: 商店·电视购·经济周转 (6)
+      { id: "c07", group: "二、商店·电视购·经济周转", tag: "格连", title: "逛格连商店 + 买创想礼盒（D3开一二三）", desc: "买特产花种与每日首套服装；第3天开放禾夏一二三/塔法一二三礼盒。" },
+      { id: "c08", group: "二、商店·电视购·经济周转", tag: "互买", title: "去好友星球买家具&服装（每日共 5 次）", desc: "跨星系去好友格连商店补齐异星特产种子与家具。" },
+      { id: "c09", group: "二、商店·电视购·经济周转", tag: "回收", title: "格连高价收购家具（前 3 天每日 1 次）", desc: "前三天务必把高价回收机会用完，攒 5k 升房刚需金。" },
+      { id: "c10", group: "二、商店·电视购·经济周转", tag: "星礼节", title: "星礼节收礼冲刺：开交换袜 + 学姜饼曲奇 + 打3气球", desc: "12.25–12.28 05:59 开家里「星礼交换袜」收跨星回礼、找莫白学「姜饼曲奇」、清空电视购节日限定(不可喜爱保存)；盲盒第1个1.5k最划算。" },
+      { id: "c11", group: "二、商店·电视购·经济周转", tag: "足迹", title: "每日足迹跑圈（首圈25露芽·前九圈2300足迹）", desc: "前4圈每圈400，跑满前9圈总计可拿 2,300 足迹与首圈 25 露芽。" },
+      { id: "c12", group: "二、商店·电视购·经济周转", tag: "红线", title: "核对禁售红线（矿/热木/石英/杂草留仓）", desc: "热木留15+、石英留足后续任务用，缺钱仅卖低星重复虫与蒸海鲜。" },
+      // Group 3: 农田·烹饪·友邻社交 (6)
+      { id: "c13", group: "三、农田·烹饪·友邻社交", tag: "问田", title: "收菜补种 + 堆肥（有完成时间非日限1次）", desc: "问田快升级时先停手防计数溢出不结转；冲12级常留1株果王+1天作物配硕果肥。" },
+      { id: "c14", group: "三、农田·烹饪·友邻社交", tag: "杂交", title: "邀 4 好友浇花（8朵全浇！）· 停种初始星球花", desc: "【12.17辟谣】蓝紫复制同样占上限(蓝10/紫8/金6)！停种初始花防挤占；马齿苋黄7围1最优；蓝7/紫6/金5退化。" },
+      { id: "c15", group: "三、农田·烹饪·友邻社交", tag: "烹饪", title: "主力菜每道做满 5 次（日限 100 重复经验）", desc: "第5天前别乱解新菜谱！保留未溢出经验冲 7 级（4道3级熟练度）；完美4级1.2x发光必成。" },
+      { id: "c16", group: "三、农田·烹饪·友邻社交", tag: "配送", title: "完成每日 3 次配送订单", desc: "12.6第三日清单标注：配送能力2级（每日3次）。" },
+      { id: "c17", group: "三、农田·烹饪·友邻社交", tag: "友邻", title: "首次闲聊(+2) + 礼物纸包礼(+1) + 多杰朗买帽", desc: "先用礼物纸打包再送礼！聚餐每周2次(周一刷新，邀2位友邻)。" },
+      { id: "c18", group: "三、农田·烹饪·友邻社交", tag: "街市", title: "好友采集3次 + 街市2任务 + 转盘车3券 + 80果冻", desc: "星空街市右上角2任务+80果冻+50饮料；社交「转盘车」每日白赚 3 张抽奖券，魔术券日兑10。" },
+      // Group 4: 开荒9天关键里程碑 (6)
+      { id: "c19", group: "四、开荒前 9 天关键里程碑", tag: "Day1-2", title: "露卡树首日/次日冲满 6 级（D2上限6·厨6·栖5）", desc: "跟紧莫白主线与墨尔斯生态屋捐赠，攒露卡瓶突破卡级。" },
+      { id: "c20", group: "四、开荒前 9 天关键里程碑", tag: "Day2", title: "攒够 5,000 碎钱升级 2 阶标致小房屋", desc: "仅 5k 房屋升级影响第 8 天主线；3阶5w、4阶最大别墅10w(公测降价)均非刚需！" },
+      { id: "c21", group: "四、开荒前 9 天关键里程碑", tag: "Day2-3", title: "星海全36丰饶宝箱(32创想卡) + 专属生物补图鉴", desc: "枯竭可直接返航再登岛回满；优先补齐费氏舌鳎(仅禾夏⑤竹夜)等专属生物，冲48称号刷单一7生物丰饶岛！" },
+      { id: "c22", group: "四、开荒前 9 天关键里程碑", tag: "Day3", title: "第 3 日冲露卡树 9 级（先访万礼馆!）· 小栖地 7 级", desc: "必先完成「初访万礼馆」才能让露卡树突破6→7级；提前对照小栖地 4–7 级家具在格连备货。" },
+      { id: "c23", group: "四、开荒前 9 天关键里程碑", tag: "Day4", title: "第 4 天解锁星球建设 · 移动房屋 · 高山区域", desc: "规划整体岛建布局，移动歪掉的房屋与新建筑格连商店。" },
+      { id: "c24", group: "四、开荒前 9 天关键里程碑", tag: "限时截止", title: "飞件箱领榜首10连 · 星礼节12.28止 · 沐雪第2卷", desc: "2027.01.05前注册飞件箱直领10海哨；12.23沐雪第2卷已开(+10雪泉阿奇宝)；「烟火迎新年」12.31–01.04接档；国际服圣诞码PEPXMAS1225至12.31！" }
+    ];
+
+    const TIMELINE_DATA = {
+      d1: {
+        title: "Day 1：公测首日上限露卡树 6 级 + 赶海起步",
+        notes: [
+          "跟紧大管家「莫白」主线，造出工作台、储物仓、烹饪台；首日即可向万象馆馆长「墨尔斯」捐赠新鱼虫，顺便触发「每日问答」。",
+          "公测实测首日露卡树上限为 6 级（三测为7级），优先冲满解锁后续功能与地块。",
+          "多赶海钓鱼做「蒸海鲜」「时鱼汤」变现，预留 1,200 碎钱升迷你小瓦屋；囤 50–80 份杂草供次日配肥。"
+        ]
+      },
+      d2: {
+        title: "Day 2（06:00刷新）：次日上限（露6·厨6·栖5）+ 5k 刚需升房",
+        notes: [
+          "次日等级上限：露卡树 6 级 · 烹饪 6 级 · 小栖地 5 级 · 问田 3~4 级 · 配送 2 级。",
+          "开启「星海旅行」：当天第 2 次上岛为友邻相遇特殊岛（临时覆盖原岛）；公测「枯竭」仅限制当次再铲植，无需种回即可直接返航（再登岛即回满）。",
+          "务必完成 5,000 碎钱 2 阶标致小房屋升级（唯一影响第8天主线的房屋刚需！5w/10w(公测降价)非刚需）。"
+        ]
+      },
+      d3: {
+        title: "Day 3：上限开至露卡树 9 级 · 万礼馆(升7必做) · 解锁铲土堆！",
+        notes: [
+          "第3日上限：露卡树 9 级 · 烹饪 6 级 · 小栖地 7 级 · 问田 4~6 级 · 配送 2 级（每日3次）；⚠️<strong>必须完成「初访万礼馆」才能把露卡树从 6 级突破至 7 级！</strong>",
+          "第3天正式解锁「铲土堆」（每日4个，有人刷3个）及格连「创想礼盒第三天（禾夏一二三/塔法一二三）」。",
+          "菜市开放比价「炒期菜」（今日农市收购价每日 12:00、20:00 刷新，可去高价好友星球卖菜冲「菜市操盘手」成就）；聚餐每周2次（周一刷新，邀2位友邻）。"
+        ]
+      },
+      d4: {
+        title: "Day 4（星球建设 · 移动房屋 · 高山区域解锁）",
+        notes: [
+          "第4天终于解锁「星球建设」功能，可以直接移动房屋位置！前面放歪的房屋和建筑无需焦虑。",
+          "同时解锁「高山区域」（另一半地图）以及新建筑格连商店，友邻入住第4天也可按房屋升级材料表为其升级房屋！",
+          "社区实测提醒：开启高山区域后海滩面积扩大但海鲜总刷新数近似恒定、赶海点位更分散，纯靠赶海赚钱的玩家可酌情把握开山节奏。"
+        ]
+      },
+      d5: {
+        title: "Day 5–7：寄售架互助 · 烹饪9/10级 · 转盘车3券 & 150杂草=6露卡",
+        notes: [
+          "第5天才能把菜肴熟练度升到 3 级（满足烹饪 7 级升级条件），前4天切勿解太多新菜谱；UP主已达成全网首个 Lv.10「厨艺燃灶神」。",
+          "欧服Day5开启「寄售架」互助交换图鉴；「转盘车」每日白赚 3 张抽奖券（留1只步甲虫给次日任务）；150 杂草可做 30 个友情礼盒换 6 露卡瓶；公测大别墅降至 10w 碎钱。"
+        ]
+      },
+      d8: {
+        title: "Day 8–22+（沐雪季第2卷&雪泉4谜题 · 星礼节收礼 · 露卡树38级毕业）",
+        notes: [
+          "❄️ <strong>1.0「沐雪季」每周三 06:00 更新故事（共6卷，每卷+10雪泉阿奇宝）：</strong>12.23 已开放<strong>第 2 卷《逃离舞会的雪花》</strong>（查雪人→摇树→铲挖灌木丛→找凯特拿梳子）。<strong>雪泉星球 4 大漂流星解谜：</strong>①入口点 3 火盆；②坡上麦田抓「大黑鳃金龟」；③舞会桥下左数第 3 桥墩抓「豹纹守宫」；④南侧桃花岛按 <code>Do→Re→Mi→Fa→Sol</code> 踩音符阶梯！",
+          "🎄 <strong>星礼节收礼冲刺（12.25 06:00 – 12.28 05:59）：</strong>打开家里<strong>「星礼交换袜」</strong>收跨星回礼 + <strong>找莫白学「姜饼曲奇」</strong> + 清空电视购节日限定！（「好星友」&amp;「转转乐」已于 12.25 10:00 结束，成团去飞件箱领上衣；「冬天送温暖」至 12.31，<strong>「烟火迎新年」12.31–2027.01.04 开启</strong>）。",
+          "🚀 露卡树毕业里程碑（BV1xoCUz6Ej3 / BV1nvUhz8EUm）：Lv.5天气 → Lv.7(须初访万礼馆) → Lv.23地形编辑 → Lv.29满耕地 → Lv.31十友邻上限 → Lv.38满级毕业（最后2级75露卡瓶）。"
+        ]
+      }
+    };
+
+    const FARM_MODES = {
+      abundant: {
+        cols: 3,
+        cells: [
+          { label: "同种", cls: "bg-indigo-600 text-white" }, { label: "同种", cls: "bg-indigo-600 text-white" }, { label: "同种", cls: "bg-indigo-600 text-white" },
+          { label: "同种", cls: "bg-indigo-600 text-white" }, { label: "目标★", cls: "bg-amber-400 text-slate-900 font-bold" }, { label: "同种", cls: "bg-indigo-600 text-white" },
+          { label: "同/空", cls: "bg-white text-slate-400" }, { label: "同/空", cls: "bg-white text-slate-400" }, { label: "同/空", cls: "bg-white text-slate-400" }
+        ],
+        legend: ["★ 目标株", "■ 同种作物（≥5株）"],
+        explain: [
+          "<strong>刷紫色「丰硕作物」：</strong>在目标格周围 8 格种植同一种作物（推荐 ≥5 株，同种越多概率越高），配合问田 2 级「硕果累累肥」最佳。",
+          "<strong>切记不要直接采摘！</strong>出丰硕株后用「铲子」挖进背包留着合梦幻果王。"
+        ]
+      },
+      exotic: {
+        cols: 3,
+        cells: [
+          { label: "作物A", cls: "bg-emerald-600 text-white" }, { label: "作物B", cls: "bg-rose-500 text-white" }, { label: "作物C", cls: "bg-sky-500 text-white" },
+          { label: "作物B", cls: "bg-rose-500 text-white" }, { label: "目标★", cls: "bg-amber-400 text-slate-900 font-bold" }, { label: "作物A", cls: "bg-emerald-600 text-white" },
+          { label: "作物C", cls: "bg-sky-500 text-white" }, { label: "作物D", cls: "bg-indigo-500 text-white" }, { label: "作物B", cls: "bg-rose-500 text-white" }
+        ],
+        legend: ["★ 目标株", "■ 不同种作物（混2种可出，3种+更易）"],
+        explain: [
+          "<strong>刷紫色「奇异作物」（木木攻略站实测校准）：</strong>游戏原话为「周围不同的作物越多，越容易出奇异」，<strong>2 种混种即可出</strong>（并非维基硬规定必须 3 种），混种 3 种+概率更高且防虫！",
+          "<strong>先别采摘（或用铲子挖起）：</strong>成熟后留地里凑 2×2 四合一，或用「铲子」挖进背包移栽备用。"
+        ]
+      },
+      dual: {
+        cols: 3,
+        cells: [
+          { label: "目标同", cls: "bg-indigo-600 text-white" }, { label: "目标同", cls: "bg-indigo-600 text-white" }, { label: "目标同", cls: "bg-indigo-600 text-white" },
+          { label: "目标同", cls: "bg-indigo-600 text-white" }, { label: "中心★", cls: "bg-amber-400 text-slate-900 font-bold" }, { label: "目标同", cls: "bg-indigo-600 text-white" },
+          { label: "异种1", cls: "bg-emerald-600 text-white" }, { label: "异种2", cls: "bg-rose-500 text-white" }, { label: "异种3", cls: "bg-sky-500 text-white" }
+        ],
+        legend: ["★ 中心同时判丰硕+奇异", "■ 5同种", "■ 3不同异种"],
+        explain: [
+          "<strong>UP主养肝 5+3 黄金九宫格：</strong>中心放目标作物，周围放 5 株同种 + 3 种不同异种。",
+          "一格同时满足丰硕(≥5同)与奇异(≥3异)判定，大幅节省土地与肥料！"
+        ]
+      },
+      king: {
+        cols: 4,
+        cells: [
+          { label: "幼苗", cls: "bg-amber-200 text-slate-900 font-medium" }, { label: "幼苗", cls: "bg-amber-200 text-slate-900 font-medium" }, { label: "幼苗", cls: "bg-amber-200 text-slate-900 font-medium" }, { label: "幼苗", cls: "bg-amber-200 text-slate-900 font-medium" },
+          { label: "丰硕株", cls: "bg-indigo-600 text-white font-bold" }, { label: "奇异株", cls: "bg-emerald-600 text-white font-bold" }, { label: "丰硕株", cls: "bg-indigo-600 text-white font-bold" }, { label: "奇异株", cls: "bg-emerald-600 text-white font-bold" },
+          { label: "幼苗", cls: "bg-amber-200 text-slate-900 font-medium" }, { label: "幼苗", cls: "bg-amber-200 text-slate-900 font-medium" }, { label: "幼苗", cls: "bg-amber-200 text-slate-900 font-medium" }, { label: "幼苗", cls: "bg-amber-200 text-slate-900 font-medium" }
+        ],
+        legend: ["■ 成熟丰硕株", "■ 成熟奇异株", "■ 同种幼苗（任意相邻2×2四合一）"],
+        explain: [
+          "<strong>BWIKI 12.23 &amp; 1.0 官方排法校准（问田 6 级解锁）：</strong>只需在<strong>相邻 2×2 四格内凑齐「1 成熟丰硕 + 1 成熟奇异 + 2 同种幼苗」</strong>（对角或上下并排均可），每日浇水即有概率合体占掉该 2×2 四格！不必挖起成熟株，原地补幼苗即可。",
+          "<strong>高阶三排交错量产阵（如图 3×4 共 6 组，扩至 3×6 达 10 组四合一！）：</strong>先养出中间排交错的「丰硕 | 奇异」，再于上下两排补满同种幼苗；成熟合体吃掉 2×2 四格后重新排布。"
+        ]
+      },
+      rainbow: {
+        cols: 4,
+        cells: [
+          { label: "丰硕株", cls: "bg-indigo-600 text-white" }, { label: "幼苗", cls: "bg-amber-300 text-slate-900" }, { label: "幼苗", cls: "bg-amber-300 text-slate-900" }, { label: "奇异株", cls: "bg-emerald-600 text-white" },
+          { label: "幼苗", cls: "bg-amber-300 text-slate-900" }, { label: "焕彩👑", cls: "bg-fuchsia-600 text-white font-bold" }, { label: "焕彩👑", cls: "bg-fuchsia-600 text-white font-bold" }, { label: "幼苗", cls: "bg-amber-300 text-slate-900" },
+          { label: "幼苗", cls: "bg-amber-300 text-slate-900" }, { label: "焕彩👑", cls: "bg-fuchsia-600 text-white font-bold" }, { label: "焕彩👑", cls: "bg-fuchsia-600 text-slate-900 font-bold" }, { label: "幼苗", cls: "bg-amber-300 text-slate-900" },
+          { label: "奇异株", cls: "bg-emerald-600 text-white" }, { label: "幼苗", cls: "bg-amber-300 text-slate-900" }, { label: "幼苗", cls: "bg-amber-300 text-slate-900" }, { label: "丰硕株", cls: "bg-indigo-600 text-white" }
+        ],
+        legend: ["👑 焕彩/琉璃果王（问田12级 · 每作物4色）", "■ 对称丰硕+奇异"],
+        explain: [
+          "<strong>问田速冲 12 级三大核心（BV1JTU5zyEMb）：</strong>① 星海刷<strong>塔法⑧果园屿</strong>（7火龙果）或<strong>沐雪②雪莓屿</strong>（蓝莓）；② 田里<strong>常留 1 株果王</strong>；③ 一天一熟作物配「硕果累累肥」刷产量！",
+          "<strong>【12.24 琉璃焕彩实测修正 · BV1iDUHztEPH / BV1xkSszsEfH】：</strong>每种作物有 <strong>4 色焕彩（3 普焕 + 1 半透明琉璃焕彩，如青云小麦/青云水稻/蓝霜辣椒）</strong>。十余例样本归纳：<strong>① 周围花色仅概率倾向非决定性</strong>（青花亦出绿色春翠）；<strong>② 天气非决定性</strong>（雪天照出青云琉璃小麦！）；<strong>③ 多数使用「精品提质肥」</strong>（亦有零肥出春翠特例）；<strong>④ 高品/金花无明显爆率加成</strong>。"
+        ]
+      }
+    };
+
+    const FLOWERS = [
+      {
+        name: "冰凌花（★12.11沐雪季金花首选）", cat: "沐雪季限定", shop: "沐雪季限定（12.11已上线·金花首选）", colors: "普通-白色 / 丰富-红色 / 丰饶-橙色", canGold: true,
+        steps: [
+          { combo: "白 + 红", result: "奶桃", tier: "蓝色" },
+          { combo: "白 + 橙", result: "奶黄", tier: "蓝色" },
+          { combo: "白 + 奶黄", result: "浅蓝", tier: "紫色" },
+          { combo: "白 + 浅蓝", result: "寒霜", tier: "金色" }
+        ]
+      },
+      {
+        name: "马齿苋（★常驻最推荐冲金花）", cat: "星海花", shop: "星海·塔法获取（常驻冲金花首选）", colors: "普通-白色 / 丰富-紫色 / 丰饶-黄色", canGold: true,
+        steps: [
+          { combo: "白 + 紫", result: "嫣红", tier: "蓝色" },
+          { combo: "黄 + 紫", result: "炽橙", tier: "蓝色" },
+          { combo: "白 + 嫣红", result: "奶桃", tier: "紫色" },
+          { combo: "奶桃 + 奶桃", result: "霞粉", tier: "金色" },
+          { combo: "黄 + 奶桃", result: "炽霞", tier: "金色" }
+        ]
+      },
+      {
+        name: "紫罗兰（★可出双金花）", cat: "星海花", shop: "星海·禾夏/沐雪获取", colors: "普通-紫色 / 丰富-粉色 / 丰饶-青色", canGold: true,
+        steps: [
+          { combo: "紫 + 粉", result: "嫣红", tier: "蓝色" },
+          { combo: "粉 + 青", result: "鹅黄", tier: "蓝色" },
+          { combo: "紫 + 嫣红", result: "嫣夜", tier: "紫色" },
+          { combo: "嫣夜 + 嫣夜", result: "黑绒", tier: "金色" },
+          { combo: "嫣夜 + 鹅黄", result: "星什", tier: "金色" }
+        ]
+      },
+      {
+        name: "风铃草（★可出金花）", cat: "星海花", shop: "星海·禾夏/沐雪获取", colors: "普通-白色 / 丰富-青色 / 丰饶-黄色", canGold: true,
+        steps: [
+          { combo: "白 + 白", result: "浅粉", tier: "蓝色" },
+          { combo: "黄 + 青", result: "淡蓝", tier: "蓝色" },
+          { combo: "黄 + 浅粉", result: "绯粉", tier: "紫色" },
+          { combo: "淡蓝 + 绯粉（BWIKI亦记绯粉自交）", result: "星漫", tier: "金色" }
+        ]
+      },
+      {
+        name: "美人蕉（★可出金花）", cat: "星海花", shop: "星海·塔法获取", colors: "普通-橙色 / 丰富-黄色 / 丰饶-红色", canGold: true,
+        steps: [
+          { combo: "红 + 橙", result: "奶桃", tier: "蓝色" },
+          { combo: "黄 + 黄", result: "炽金", tier: "蓝色" },
+          { combo: "炽金 + 炽金", result: "玉金", tier: "紫色" },
+          { combo: "奶桃 + 玉金", result: "香槟", tier: "金色" }
+        ]
+      },
+      {
+        name: "小丽花（星海·最高紫色）", cat: "星海花", shop: "星海·禾夏/沐雪获取", colors: "普通-黄色 / 丰富-橙色 / 丰饶-青色", canGold: false,
+        steps: [
+          { combo: "黄 + 青", result: "奶黄", tier: "蓝色" },
+          { combo: "黄 + 橙", result: "淡粉", tier: "蓝色" },
+          { combo: "奶黄 + 淡粉", result: "奶桃", tier: "紫色" },
+          { combo: "淡粉 + 淡粉", result: "嫣紫", tier: "紫色" }
+        ]
+      },
+      {
+        name: "百子莲（星海·最高紫色）", cat: "星海花", shop: "星海·塔法获取", colors: "普通-蓝色 / 丰富-紫色 / 丰饶-白色", canGold: false,
+        steps: [
+          { combo: "白 + 紫", result: "奶桃", tier: "蓝色" },
+          { combo: "白 + 蓝", result: "蓝白", tier: "蓝色" },
+          { combo: "蓝白 + 白", result: "摇篮", tier: "紫色" },
+          { combo: "奶桃 + 紫", result: "黑绒", tier: "紫色" }
+        ]
+      },
+      {
+        name: "百合（常驻·最高紫色）", cat: "初始常驻", shop: "禾夏格连（青百合需山地后）", canGold: false,
+        steps: [
+          { combo: "黄 + 白", result: "灿黄", tier: "蓝色" },
+          { combo: "青 + 青（自交）", result: "紫霞", tier: "蓝色" },
+          { combo: "紫霞 + 紫霞", result: "黑绒", tier: "紫色" }
+        ]
+      },
+      {
+        name: "朱顶红（常驻·最高紫色）", cat: "初始常驻", shop: "塔法格连（橘朱顶红需山地后）", canGold: false,
+        steps: [
+          { combo: "白 + 红", result: "奶桃", tier: "蓝色" },
+          { combo: "橘 + 橘（自交）", result: "雀黄", tier: "蓝色" },
+          { combo: "雀黄 + 雀黄", result: "青夏", tier: "紫色" }
+        ]
+      },
+      {
+        name: "雏菊（常驻·最高紫色）", cat: "初始常驻", shop: "禾夏格连（青雏菊需山地后）", canGold: false,
+        steps: [
+          { combo: "白 + 黄", result: "香槟", tier: "蓝色" },
+          { combo: "青 + 青（自交）", result: "青夏", tier: "蓝色" },
+          { combo: "香槟 + 青夏", result: "堇紫", tier: "紫色" }
+        ]
+      },
+      {
+        name: "月季（常驻·最高紫色）", cat: "初始常驻", shop: "禾夏格连（青月季需山地后）", canGold: false,
+        steps: [
+          { combo: "青 + 青（自交）", result: "奶黄", tier: "蓝色" },
+          { combo: "蓝 + 粉", result: "紫霞", tier: "蓝色" },
+          { combo: "紫霞 + 紫霞", result: "黑绒", tier: "紫色" }
+        ]
+      },
+      {
+        name: "帝王花（常驻·最高紫色）", cat: "初始常驻", shop: "塔法格连（红帝王需山地后）", canGold: false,
+        steps: [
+          { combo: "白 + 紫", result: "奶桃", tier: "蓝色" },
+          { combo: "红 + 红（自交）", result: "瑰茶", tier: "蓝色" },
+          { combo: "瑰茶 + 瑰茶", result: "炽霞", tier: "紫色" }
+        ]
+      },
+      {
+        name: "向日葵（常驻·最高紫色）", cat: "初始常驻", shop: "塔法格连（绿向日葵需山地后）", canGold: false,
+        steps: [
+          { combo: "黄 + 红", result: "炽橙", tier: "蓝色" },
+          { combo: "绿 + 绿（自交）", result: "奶黄", tier: "蓝色" },
+          { combo: "炽橙 + 奶黄", result: "淡粉", tier: "紫色" }
+        ]
+      }
+    ];
+
+    const FLOWER_QA_TIPS = [
+      { title: "1. 【12.17辟谣】繁殖复制同样占每日上限！", tag: "重大勘误", detail: "每日独立上限：<strong>蓝 10 / 紫 8 / 金 6</strong>。<strong>BV1RymRzmEE4 实测辟谣（修改QA Q5）：</strong>杂交失败复制出的蓝、紫品质花<strong>同样占用当日杂交上限</strong>！摘花或不摘花均不影响杂交，仅幼苗无法杂交。" },
+      { title: "2. 立即停种初始星球花 + 妮妙换魔发泡泡", tag: "冲金关键", detail: "常驻星球花与星海花/冰凌花共享每日 10 蓝、8 紫额度！拿到星海花后<strong>必须停止杂交/铲除多余初始星球花</strong>（防被蓝紫百合吃满额度）；金花单朵售 240 碎钱（可摸花借图鉴），去星空街市找<strong>「妮妙」10 金花换 1 个 180 星果「魔发泡泡」</strong>（月限 2 次）。" },
+      { title: "3. 带幼苗图标路面 & 满负载不挡杂交", tag: "摆放减负", detail: "星球建设中左下角带<strong>「幼苗图标」的路面（如原始沙土路、耕种土路）不会阻挡杂交</strong>；杂交区家具/花卉负载满后依然可产出新花！仅注意空 1 行（不放心可隔 2 行），产出新花及时移栽至空地以防次日卡位。" },
+      { title: "4. 冲金花优先级 & 马齿苋「黄7围1」最优", tag: "12.17实测", detail: "沐雪季优先级：<strong>冰凌花 &gt; 大花马齿苋 &gt; 紫罗兰 ≈ 风铃草 &gt; 美人蕉</strong>。UP主实测大花马齿苋<strong>「黄7围1奶桃（出炽霞）」效率高于「奶桃自交（出霞粉）」</strong>，且七围一内外 8 朵花<strong>都必须浇水</strong>！冰凌花优先刷沐雪②雪莓屿/⑩雪原屿。" },
+      { title: "5. 4 好友浇水 200–260 朵 & 通解阵型", tag: "效率参考", detail: "不浇水也会开花但大幅降杂交率；找满 4 位好友浇水，<strong>200–260 朵白花即可稳出当日 10 蓝上限</strong>。异色通解摆法推荐 <code>ABABAB... / ABABAB...</code>，同色自交直接 <code>AAAA...</code> 铺开。" },
+      { title: "6. 岛屿三原色来源 & 采摘退化红线", tag: "防退化", detail: "星海花与冰凌花第一原色必出（普通岛），<strong>「物产丰富之屿」出第二原色、「物产丰饶之屿」出第三原色</strong>。高品质花重复采摘会退化回白色（不消失，退回花苞）：<strong>蓝 7 次 / 紫 6 次 / 金 5 次</strong>，关键母本切勿采摘！" }
+    ];
+
+    const FLOWER_BLUEPRINTS = [
+      { cat: "马齿苋金花", type: "花苞", name: "白紫马齿苋 3:3", code: "CN-3OBH8SymhhQjktYR" },
+      { cat: "马齿苋金花", type: "花苞", name: "白紫马齿苋 6:3", code: "CN-75KSPrs4LrqxumuK" },
+      { cat: "马齿苋金花", type: "花苞", name: "白紫马齿苋 9:3（蓝图码无误）", code: "CN-ASuywD29KbKfzQAD" },
+      { cat: "马齿苋金花", type: "花苞", name: "白紫马齿苋 12:3", code: "CN-1qIzzJ2IVVDF8j2o" },
+      { cat: "马齿苋金花", type: "花苞", name: "白紫马齿苋 15:3", code: "CN-fl0ezxt8UtPqccve" },
+      { cat: "马齿苋金花", type: "花苞", name: "白紫马齿苋 6:6", code: "CN-wefPw0mJagSvtfYb" },
+      { cat: "马齿苋金花", type: "花苞", name: "白紫马齿苋 9:6", code: "CN-LHrLZ9zQWKULVm7b" },
+      { cat: "马齿苋金花", type: "花苞", name: "白紫马齿苋 12:6", code: "CN-Qvqmw9atdV042yvJ" },
+      { cat: "马齿苋金花", type: "花苞", name: "白紫马齿苋 15:6", code: "CN-GyHyqbo2sdrdXkbr" },
+      { cat: "马齿苋金花", type: "花苞", name: "白嫣红马齿苋 7围1", code: "CN-L9O0v0YnneNbXtSy" },
+      { cat: "常驻星蓝图", type: "花苞", name: "白黄百合", code: "CN-Sf7pwxuz5iYrVS9f" },
+      { cat: "常驻星蓝图", type: "花苞", name: "白黄雏菊", code: "CN-czarmPmAGGo5dmaF" },
+      { cat: "常驻星蓝图", type: "花苞", name: "蓝粉月季", code: "CN-WQ7hEDdXjefpRi2y" },
+      { cat: "常驻星蓝图", type: "花苞", name: "白紫帝王花", code: "CN-LbWcfm79vgZ6esQK" },
+      { cat: "常驻星蓝图", type: "花苞", name: "红黄向日葵", code: "CN-vK8cZTKvw3ZmWsin" },
+      { cat: "常驻星蓝图", type: "花苞", name: "白红朱顶红", code: "CN-kf9SonpRDetAwwHf" },
+      { cat: "常驻星蓝图", type: "鲜花", name: "白黄百合", code: "CN-s5gv8tWCC9TsV9tT" },
+      { cat: "常驻星蓝图", type: "鲜花", name: "白黄雏菊", code: "CN-e7O2UhpY1paGRA1z" },
+      { cat: "常驻星蓝图", type: "鲜花", name: "蓝粉月季", code: "CN-G4LCubZQt5JO8HL3" },
+      { cat: "常驻星蓝图", type: "鲜花", name: "白紫帝王花", code: "CN-5dTDOH6QpzxNSnhR" },
+      { cat: "常驻星蓝图", type: "鲜花", name: "红黄向日葵", code: "CN-acKovTrVsFfDOH5y" },
+      { cat: "常驻星蓝图", type: "鲜花", name: "白红朱顶红", code: "CN-yNa8KJLRWHL2xwAp" },
+      { cat: "常驻星蓝图", type: "鲜花", name: "青雏菊（鲜花）", code: "CN-QxIgp4Tb6qaHEvEz" },
+      { cat: "常驻星蓝图", type: "花苞", name: "青月季（花苞）", code: "CN-EW786lYfw3Lew9ZD" }
+    ];
+
+    const FLOWER_DYES = [
+      { color: "粉色系染剂", desc: "红帝王+白帝王 / 紫帝王+白帝王 / 橘朱顶红+白朱顶红 / 红朱顶红+白朱顶红（各30朵）" },
+      { color: "蓝色系染剂", desc: "白雏菊+青雏菊 / 白百合+青百合 / 紫帝王花+红帝王花（各30朵）" },
+      { color: "绿色系染剂", desc: "黄百合+青百合 / 黄雏菊+青雏菊 / 蓝月季+青月季（各30朵）" },
+      { color: "紫色系染剂", desc: "粉月季+蓝月季 / 粉月季+青月季（各30朵）" },
+      { color: "奶黄色系染剂", desc: "红朱顶红 30朵 + 橘朱顶红 30朵" },
+      { color: "橙色系染剂", desc: "白雏菊+黄雏菊 / 白百合+黄百合 / 红向日葵+黄或绿向日葵（各30朵）" },
+      { color: "青色系染剂", desc: "黄向日葵 30朵 + 绿向日葵 30朵" }
+    ];
+
+    // 164 道精确校对菜谱（同步 BWIKI 12.11 & 小铭 12.11 v1.0 烹饪全图鉴 · 零重复）
+    const RECIPES = [
+      // Lv.1 简单菜 (5)
+      { name: "和煦花果茶", cat: "Lv.1", tool: "煮锅", ing: "水果/鲜花 + 鲜花", stam: 30, tag: "money 回体性价比首选" },
+      { name: "馥郁瓜果茶", cat: "Lv.1", tool: "煮锅", ing: "水果 + 水果", stam: 30, tag: "回体备选" },
+      { name: "菌菇汤", cat: "Lv.1", tool: "煮锅", ing: "蘑菇 + 蘑菇", stam: 30, tag: "前期练级" },
+      { name: "天然沙拉", cat: "Lv.1", tool: "煮锅", ing: "水果/鲜花 + 蘑菇", stam: 35, tag: "日常" },
+      { name: "时鱼汤", cat: "Lv.1", tool: "煮锅", ing: "鱼 + 鱼", stam: 40, tag: "money 赚钱常用" },
+      // Lv.2 简单菜 (9)
+      { name: "蒸海鲜", cat: "Lv.2", tool: "煮锅", ing: "海鲜 + 海鲜", stam: 45, tag: "money 赚钱TOP1主力" },
+      { name: "谷物粥", cat: "Lv.2", tool: "煮锅", ing: "谷物 + 谷物", stam: 40, tag: "buff 大力敲伐一阶×6次" },
+      { name: "炒蟹贝", cat: "Lv.2", tool: "煮锅", ing: "蟹 + 贝类", stam: 45, tag: "money 赚钱主力" },
+      { name: "靓仔鱼虾汤", cat: "Lv.2", tool: "煮锅", ing: "海鱼 + 虾", stam: 40, tag: "money 赚钱推荐" },
+      { name: "菌菇鲜鱼羹", cat: "Lv.2", tool: "煮锅", ing: "蘑菇 + 鱼", stam: 40, tag: "日常" },
+      { name: "海鲜粥", cat: "Lv.2", tool: "煮锅", ing: "海鲜 + 谷物", stam: 45, tag: "日常" },
+      { name: "汤汁番茄鱼", cat: "Lv.2", tool: "煮锅", ing: "番茄 + 淡水鱼", stam: 45, tag: "日常" },
+      { name: "鲜果叻沙海鲜", cat: "Lv.2", tool: "煮锅", ing: "水果 + 海鲜", stam: 45, tag: "日常" },
+      { name: "海胆龙虾汤", cat: "Lv.2", tool: "煮锅", ing: "海胆 + 龙虾", stam: 40, tag: "高价" },
+      // Lv.3 简单菜 (12)
+      { name: "炒鲜蔬", cat: "Lv.3", tool: "煮锅", ing: "蔬菜 + 蔬菜", stam: 40, tag: "buff 大力播洒一阶×4次" },
+      { name: "番茄龙虾汤", cat: "Lv.3", tool: "煮锅", ing: "番茄 + 龙虾", stam: 40, tag: "buff 大力播洒一阶×4次" },
+      { name: "乡野粥", cat: "Lv.3", tool: "煮锅", ing: "蔬菜 + 谷物", stam: 40, tag: "日常" },
+      { name: "拾贝粥", cat: "Lv.3", tool: "煮锅", ing: "贝类 + 谷物", stam: 45, tag: "日常" },
+      { name: "果香鱼壶", cat: "Lv.3", tool: "煮锅", ing: "紫色鱼 + 水果", stam: 70, tag: "buff money 紫鱼回体首选 · 钓鱼之力一阶×25秒" },
+      { name: "海鲜大铺面", cat: "Lv.3", tool: "煮锅", ing: "紫色海鲜 + 小麦", stam: 70, tag: "buff 轻盈潜行一阶×25秒" },
+      { name: "暖暖阳汤面", cat: "Lv.3", tool: "煮锅", ing: "小麦 + 小麦", stam: 40, tag: "日常" },
+      { name: "乡蔬小麦面", cat: "Lv.3", tool: "煮锅", ing: "小麦 + 蔬菜", stam: 40, tag: "日常" },
+      { name: "绚烂果汁", cat: "Lv.3", tool: "榨汁机", ing: "水果 + 水果", stam: 30, tag: "饮品" },
+      { name: "恬恬米果酿", cat: "Lv.3", tool: "榨汁机", ing: "水果 + 谷物", stam: 35, tag: "饮品" },
+      { name: "青蔬果汁", cat: "Lv.3", tool: "榨汁机", ing: "水果 + 蔬菜", stam: 35, tag: "饮品" },
+      { name: "甘蔬米酪", cat: "Lv.3", tool: "榨汁机", ing: "稻米 + 蔬菜", stam: 35, tag: "饮品" },
+      // Lv.4 简单菜 (18)
+      { name: "肉饼蒸蛋", cat: "Lv.4", tool: "煮锅", ing: "肉 + 蛋（或商店20币无限购）", stam: 35, tag: "money 兜底回体神器" },
+      { name: "胡萝卜炖肉", cat: "Lv.4", tool: "煮锅", ing: "紫色胡萝卜 + 肉", stam: 50, tag: "buff 大力敲伐一阶×6次" },
+      { name: "菠萝烩饭", cat: "Lv.4", tool: "煮锅", ing: "紫色菠萝 + 谷物", stam: 60, tag: "buff 快速翻土一阶×40秒" },
+      { name: "蔬山土豆泥", cat: "Lv.4", tool: "煮锅", ing: "紫色土豆 + 蔬菜", stam: 60, tag: "日常" },
+      { name: "沁凉水果面", cat: "Lv.4", tool: "煮锅", ing: "紫色小麦 + 水果", stam: 60, tag: "buff 大力播洒一阶×4次" },
+      { name: "四时蔬果汤", cat: "Lv.4", tool: "煮锅", ing: "紫色水果(田种) + 蔬菜", stam: 50, tag: "buff 快速翻土一阶×40秒" },
+      { name: "绵绵麦奶", cat: "Lv.4", tool: "榨汁机", ing: "紫色谷物 + 奶", stam: 50, tag: "buff 快速翻土一阶×40秒" },
+      { name: "花果罐罐奶", cat: "Lv.4", tool: "榨汁机", ing: "奶 + 水果/鲜花", stam: 35, tag: "饮品" },
+      { name: "烈火萝萝", cat: "Lv.4", tool: "榨汁机", ing: "菠萝 + 胡萝卜", stam: 35, tag: "饮品" },
+      { name: "果酥烤鱼", cat: "Lv.4", tool: "烤箱", ing: "紫色鱼 + 水果", stam: 70, tag: "buff 钓鱼之力一阶×25秒" },
+      { name: "菠香煨鱼串", cat: "Lv.4", tool: "烤箱", ing: "菠萝 + 鱼", stam: 45, tag: "烤制" },
+      { name: "鱼香焗饭", cat: "Lv.4", tool: "烤箱", ing: "鱼 + 谷物", stam: 45, tag: "烤制" },
+      { name: "蔬风烤鱼", cat: "Lv.4", tool: "烤箱", ing: "淡水鱼 + 蔬菜", stam: 45, tag: "烤制" },
+      { name: "海烩焗饭", cat: "Lv.4", tool: "烤箱", ing: "紫色海鲜 + 谷物", stam: 70, tag: "buff 轻盈潜行一阶×25秒" },
+      { name: "炽汁多果烤串", cat: "Lv.4", tool: "烤箱", ing: "水果 + 水果", stam: 30, tag: "烤制" },
+      { name: "麦烘蛋糕", cat: "Lv.4", tool: "烤箱", ing: "蛋 + 谷物", stam: 35, tag: "烤制" },
+      { name: "烤米布丁", cat: "Lv.4", tool: "烤箱", ing: "奶 + 稻米", stam: 35, tag: "buff 大力敲伐一阶×6次" },
+      { name: "番茄烤薯饼", cat: "Lv.4", tool: "烤箱", ing: "土豆 + 番茄", stam: 35, tag: "烤制" },
+      // Lv.5 招牌菜 (16)
+      { name: "握鱼大手卷", cat: "Lv.5", tool: "煮锅", ing: "紫色稻米 + 海鱼 + 蔬菜", stam: 90, tag: "buff 快速翻土二阶×70秒" },
+      { name: "晶彩蒸鱼饭", cat: "Lv.5", tool: "煮锅", ing: "紫色淡水鱼 + 稻米 + 蔬菜", stam: 90, tag: "buff 钓鱼之力二阶×40秒" },
+      { name: "裹裹虾炸鱼", cat: "Lv.5", tool: "煮锅", ing: "紫色虾 + 鱼 + 谷物", stam: 80, tag: "buff 钓鱼之力一阶×25秒" },
+      { name: "恰卡贝羹", cat: "Lv.5", tool: "煮锅", ing: "紫色贝类 + 辣椒 + 蔬菜", stam: 80, tag: "buff 快速翻土一阶×40秒" },
+      { name: "莎莎酱辣卷饼", cat: "Lv.5", tool: "煮锅", ing: "紫色辣椒 + 肉 + 谷物", stam: 70, tag: "buff 大力播洒一阶×4次" },
+      { name: "鱼蔬大拉面", cat: "Lv.5", tool: "煮锅", ing: "紫色小麦 + 鱼 + 蔬菜", stam: 90, tag: "buff 快速翻土二阶×70秒" },
+      { name: "漫香果麦奶", cat: "Lv.5", tool: "榨汁机", ing: "紫色水果(田种) + 小麦 + 奶", stam: 60, tag: "buff 快乐传递一阶" },
+      { name: "禾夏米麦奶", cat: "Lv.5", tool: "榨汁机", ing: "小麦 + 奶 + 稻米", stam: 45, tag: "饮品" },
+      { name: "多彩萃蔬汁", cat: "Lv.5", tool: "榨汁机", ing: "红色水果 + 绿色蔬菜 + 黄色水果", stam: 50, tag: "饮品" },
+      { name: "珍蔬麦饮", cat: "Lv.5", tool: "榨汁机", ing: "紫色蔬菜 + 小麦 + 小麦", stam: 70, tag: "buff 大力播洒一阶×4次" },
+      { name: "炙鱼烤虾贝", cat: "Lv.5", tool: "烤箱", ing: "紫色海鱼 + 虾 + 贝类", stam: 80, tag: "buff 钓鱼之力一阶×25秒" },
+      { name: "番茄炸鱼披萨", cat: "Lv.5", tool: "烤箱", ing: "番茄 + 小麦 + 鱼", stam: 60, tag: "buff 钓鱼之力一阶×25秒" },
+      { name: "海岸风情烤串", cat: "Lv.5", tool: "烤箱", ing: "紫色海鲜 + 肉 + 水果", stam: 70, tag: "buff 轻盈潜行一阶×25秒" },
+      { name: "香米糕", cat: "Lv.5", tool: "烤箱", ing: "奶 + 谷物 + 稻米", stam: 50, tag: "buff 快乐传递一阶" },
+      { name: "果味爆米花", cat: "Lv.5", tool: "烤箱", ing: "玉米 + 红色水果 + 黄色水果", stam: 50, tag: "烤制" },
+      { name: "蘑菇果蔬烤串", cat: "Lv.5", tool: "烤箱", ing: "蘑菇 + 蔬菜 + 水果", stam: 40, tag: "烤制" },
+      // Lv.6 招牌菜 (16)
+      { name: "甜瓜珍色花茶", cat: "Lv.6", tool: "煮锅", ing: "紫色鲜花 + 甜瓜 + 甜瓜", stam: 70, tag: "buff 大力播洒一阶×4次" },
+      { name: "满满大烩菜", cat: "Lv.6", tool: "煮锅", ing: "紫色玉米 + 蘑菇 + 蔬菜", stam: 70, tag: "buff 快速翻土一阶×40秒" },
+      { name: "花香蜜瓜派", cat: "Lv.6", tool: "烤箱", ing: "紫色甜瓜 + 小麦 + 鲜花", stam: 70, tag: "buff 大力播洒一阶×4次" },
+      { name: "鲜笃鱼汤", cat: "Lv.6", tool: "煮锅", ing: "紫色鱼 + 竹笋 + 蔬菜", stam: 80, tag: "buff 钓鱼之力一阶×25秒" },
+      { name: "珍蟹腌笃鲜", cat: "Lv.6", tool: "煮锅", ing: "紫色蟹 + 竹笋 + 竹笋", stam: 80, tag: "buff 大力敲伐一阶×6次" },
+      { name: "茄茄擂辣饭", cat: "Lv.6", tool: "煮锅", ing: "紫色茄子 + 辣椒 + 稻米", stam: 70, tag: "buff 大力播洒一阶×4次" },
+      { name: "健康金玉沙拉", cat: "Lv.6", tool: "煮锅", ing: "紫色黄瓜 + 番茄 + 卷心菜", stam: 80, tag: "buff 大力播洒一阶×4次" },
+      { name: "无限卷心暖汤锅", cat: "Lv.6", tool: "煮锅", ing: "紫色卷心菜 + 肉 + 大蒜", stam: 60, tag: "buff 快速翻土一阶×40秒" },
+      { name: "辣龙虾过海", cat: "Lv.6", tool: "煮锅", ing: "紫色龙虾 + 辣椒 + 水果", stam: 90, tag: "buff 轻盈潜行二阶×40秒" },
+      { name: "禾夏果米酿", cat: "Lv.6", tool: "榨汁机", ing: "稻米 + 苹果 + 李子", stam: 50, tag: "饮品" },
+      { name: "禾夏果一杯", cat: "Lv.6", tool: "榨汁机", ing: "甜瓜 + 苹果 + 李子", stam: 40, tag: "饮品" },
+      { name: "莓莓花乳", cat: "Lv.6", tool: "榨汁机", ing: "紫色草莓 + 奶 + 鲜花", stam: 60, tag: "buff 快乐传递一阶" },
+      { name: "塔法果一杯", cat: "Lv.6", tool: "榨汁机", ing: "仙人掌果 + 牛油果 + 芒果", stam: 40, tag: "饮品" },
+      { name: "草莓奶蛋糕", cat: "Lv.6", tool: "烤箱", ing: "奶 + 小麦 + 草莓", stam: 50, tag: "buff 快乐传递一阶" },
+      { name: "田园蔬荟披萨", cat: "Lv.6", tool: "烤箱", ing: "小麦 + 黄瓜 + 蘑菇", stam: 60, tag: "buff 快速翻土一阶×40秒" },
+      { name: "酥脆茄盒", cat: "Lv.6", tool: "烤箱", ing: "茄子 + 肉 + 谷物", stam: 45, tag: "烤制" },
+      // Lv.7 招牌菜 (11)
+      { name: "果蔬沙拉", cat: "Lv.7", tool: "煮锅", ing: "黄瓜 + 胡萝卜 + 水果", stam: 60, tag: "日常" },
+      { name: "刺锅海胆蒸蛋", cat: "Lv.7", tool: "煮锅", ing: "紫色海胆 + 蛋 + 蟹", stam: 70, tag: "buff 轻盈潜行一阶×25秒" },
+      { name: "番笋红宋汤", cat: "Lv.7", tool: "煮锅", ing: "紫色番茄 + 土豆 + 竹笋", stam: 70, tag: "buff 快速翻土一阶×40秒" },
+      { name: "莓果拌拌碗", cat: "Lv.7", tool: "煮锅", ing: "火龙果 + 蓝莓 + 奶", stam: 50, tag: "buff 快乐传递一阶 · 蓝莓需沐雪季②雪莓屿" },
+      { name: "火龙果芒酪酪", cat: "Lv.7", tool: "榨汁机", ing: "紫色火龙果 + 奶 + 芒果", stam: 60, tag: "buff 大力播洒一阶×4次" },
+      { name: "蓝莓厚乳松饼", cat: "Lv.7", tool: "烤箱", ing: "紫色蓝莓 + 小麦 + 奶", stam: 70, tag: "buff 快速翻土一阶×40秒 · 蓝莓需沐雪季②雪莓屿" },
+      { name: "蒜香流心奶面包", cat: "Lv.7", tool: "烤箱", ing: "紫色大蒜 + 奶 + 谷物", stam: 50, tag: "buff 快速翻土一阶×40秒" },
+      { name: "美味海风披萨", cat: "Lv.7", tool: "烤箱", ing: "紫色小麦 + 海鲜 + 蔬菜", stam: 110, tag: "high buff 快速翻土二阶×70秒" },
+      { name: "梦幻三仙过海鱼", cat: "Lv.7", tool: "煮锅", ing: "金海鱼 + 番茄 + 蘑菇", stam: 130, tag: "high buff 钓鱼之力三阶×60秒" },
+      { name: "梦幻锦绣香蔬宴", cat: "Lv.7", tool: "煮锅", ing: "金色蔬菜 + 竹笋 + 鲜花", stam: 140, tag: "high buff 快速翻土二阶×70秒" },
+      { name: "梦幻奇迹蒜龙虾", cat: "Lv.7", tool: "烤箱", ing: "金龙虾 + 大蒜 + 蔬菜", stam: 140, tag: "high buff 轻盈潜行三阶×60秒" },
+      // Lv.8 宴客菜 (15)
+      { name: "树果一号派对", cat: "Lv.8", tool: "榨汁机", ing: "芒果 + 李子 + 牛油果 + 苹果", stam: 60, tag: "宴客" },
+      { name: "年糕蔬菇面", cat: "Lv.8", tool: "煮锅", ing: "小麦 + 稻米 + 蘑菇 + 蔬菜", stam: 80, tag: "buff 大力敲伐一阶×6次" },
+      { name: "三色果米糕", cat: "Lv.8", tool: "烤箱", ing: "紫稻米 + 绿/红/黄水果各1", stam: 100, tag: "high buff 大力播洒二阶×8次" },
+      { name: "时蔬烧烤派对", cat: "Lv.8", tool: "烤箱", ing: "紫色土豆 + 紫色番茄 + 紫色胡萝卜 + 紫色黄瓜", stam: 100, tag: "high buff 快速翻土二阶×70秒" },
+      { name: "多果流彩捞饭", cat: "Lv.8", tool: "煮锅", ing: "紫谷物 + 黄/绿/红水果各1", stam: 110, tag: "high buff 快乐传递二阶" },
+      { name: "外婆菜饭", cat: "Lv.8", tool: "煮锅", ing: "紫色谷物 + 胡萝卜 + 番茄 + 卷心菜", stam: 110, tag: "high buff 快速翻土二阶×70秒 · 云果最爱（小铭v1.0记160力）" },
+      { name: "三色蔬焗饭", cat: "Lv.8", tool: "烤箱", ing: "紫谷物 + 绿/红/黄蔬菜各1", stam: 110, tag: "high buff 大力播洒二阶×8次" },
+      { name: "鲜风龙虾锅", cat: "Lv.8", tool: "煮锅", ing: "紫龙虾 + 淡水鱼 + 贝类 + 蘑菇", stam: 120, tag: "high buff 钓鱼之力二阶×40秒" },
+      { name: "梦幻双色升鱼筵", cat: "Lv.8", tool: "煮锅", ing: "金淡水鱼 + 绿蔬菜 + 红蔬菜", stam: 140, tag: "high buff 钓鱼之力三阶×60秒" },
+      { name: "梦幻水果烤虾拼盘", cat: "Lv.8", tool: "烤箱", ing: "金色水果 + 虾 + 虾", stam: 140, tag: "high buff 轻盈潜行二阶×40秒（小铭v1.0记120力）" },
+      { name: "梦幻海胆丛林筵", cat: "Lv.8", tool: "煮锅", ing: "金色海胆 + 土豆 + 蔬菜 + 水果", stam: 150, tag: "high buff 轻盈潜行二阶×40秒" },
+      { name: "梦幻海岸虾鱼筵", cat: "Lv.8", tool: "煮锅", ing: "金虾 + 鱼 + 蔬菜 + 蘑菇", stam: 170, tag: "high buff 轻盈潜行三阶×60秒" },
+      { name: "梦幻海贝海鲜烩", cat: "Lv.8", tool: "烤箱", ing: "金贝类 + 龙虾 + 蘑菇 + 蟹", stam: 170, tag: "high buff 轻盈潜行三阶×60秒" },
+      { name: "梦幻鱼鲜寿司", cat: "Lv.8", tool: "煮锅", ing: "金鱼 + 稻米 + 稻米 + 蔬菜", stam: 180, tag: "high buff 钓鱼之力三阶×60秒" },
+      { name: "梦幻蒜辣蟹肉煲", cat: "Lv.8", tool: "煮锅", ing: "金蟹 + 大蒜 + 辣椒 + 肉", stam: 190, tag: "high buff 轻盈潜行三阶×60秒" },
+      // Lv.9 全部 17 道金色宴客菜 (17)
+      { name: "梦幻金玉满堂饭", cat: "Lv.9", tool: "煮锅", ing: "金稻米 + 肉 + 蛋 + 蔬菜", stam: 170, tag: "high buff 快速翻土三阶×100秒" },
+      { name: "梦幻番茄汤汁面", cat: "Lv.9", tool: "煮锅", ing: "金番茄 + 大蒜 + 小麦 + 奶", stam: 190, tag: "high buff 快速翻土三阶×100秒" },
+      { name: "梦幻草莓奶蛋糕", cat: "Lv.9", tool: "烤箱", ing: "金草莓 + 蛋 + 奶 + 小麦", stam: 170, tag: "high buff 大力敲伐三阶×15次" },
+      { name: "梦幻星莓漫游派", cat: "Lv.9", tool: "烤箱", ing: "金蓝莓 + 小麦 + 鱼 + 贝类", stam: 170, tag: "high buff 大力敲伐三阶×15次 · 蓝莓需沐雪季②雪莓屿" },
+      { name: "梦幻胡萝卜浓汤", cat: "Lv.9", tool: "煮锅", ing: "金胡萝卜 + 土豆 + 番茄 + 肉", stam: 170, tag: "high buff 快速翻土三阶×100秒" },
+      { name: "梦幻茄鲞丸子宴", cat: "Lv.9", tool: "煮锅", ing: "金茄子 + 肉 + 蘑菇 + 竹笋", stam: 170, tag: "high buff 大力敲伐三阶×15次" },
+      { name: "梦幻卷心仙春卷", cat: "Lv.9", tool: "煮锅", ing: "金卷心菜 + 肉 + 肉 + 蔬菜", stam: 160, tag: "high buff 钓鱼之力三阶×60秒" },
+      { name: "梦幻炝爆辣鲜饭", cat: "Lv.9", tool: "煮锅", ing: "金辣椒 + 海鲜 + 蔬菜 + 稻米", stam: 190, tag: "high buff 大力播洒三阶×10次" },
+      { name: "梦幻全家福塔可", cat: "Lv.9", tool: "煮锅", ing: "金玉米 + 肉 + 虾 + 蔬菜", stam: 180, tag: "high buff 轻盈潜行三阶×60秒" },
+      { name: "梦幻舒身沙拉", cat: "Lv.9", tool: "煮锅", ing: "金黄瓜 + 辣椒 + 蛋 + 虾", stam: 180, tag: "high buff 大力播洒三阶×10次" },
+      { name: "梦幻百香溢满杯", cat: "Lv.9", tool: "榨汁机", ing: "金百香果 + 蓝莓 + 甜瓜 + 芒果", stam: 170, tag: "high buff 大力播洒二阶×8次 · 蓝莓需沐雪季②雪莓屿" },
+      { name: "梦幻甜瓜莓梦汁", cat: "Lv.9", tool: "榨汁机", ing: "金甜瓜 + 草莓 + 蓝莓 + 苹果", stam: 170, tag: "high buff 快速翻土二阶×70秒 · 蓝莓需沐雪季②雪莓屿" },
+      { name: "梦幻冲击土豆派", cat: "Lv.9", tool: "烤箱", ing: "金土豆 + 奶 + 肉 + 谷物", stam: 180, tag: "high buff 大力播洒三阶×10次" },
+      { name: "梦幻流心菠萝挞", cat: "Lv.9", tool: "烤箱", ing: "金菠萝 + 蛋 + 小麦 + 奶", stam: 180, tag: "high buff 大力播洒三阶×10次" },
+      { name: "梦幻流心火蛋糕", cat: "Lv.9", tool: "烤箱", ing: "金火龙果 + 小麦 + 奶 + 蛋", stam: 180, tag: "high buff 大力播洒三阶×10次" },
+      { name: "梦幻麦千层汉堡", cat: "Lv.9", tool: "烤箱", ing: "金小麦 + 卷心菜 + 蛋 + 肉", stam: 170, tag: "high buff 大力播洒三阶×10次" },
+      { name: "梦幻蒜蓉海鲜咖", cat: "Lv.9", tool: "烤箱", ing: "金大蒜 + 龙虾 + 海鲜 + 蟹", stam: 170, tag: "high buff 轻盈潜行三阶×60秒" },
+      // 自由什锦系列 (9)
+      { name: "家常什锦砂锅", cat: "自由什锦", tool: "煮锅", ing: "素菜/荤菜 ×2（对应鱼+白花可出）", stam: 30, tag: "自由烹饪" },
+      { name: "家常什锦饮", cat: "自由什锦", tool: "榨汁机", ing: "素菜/荤菜 ×2", stam: 30, tag: "自由烹饪" },
+      { name: "家常什锦烧烤", cat: "自由什锦", tool: "烤箱", ing: "素菜/荤菜 ×2", stam: 30, tag: "自由烹饪" },
+      { name: "珍稀什锦砂锅", cat: "自由什锦", tool: "煮锅", ing: "紫素菜/荤菜 + 素菜/荤菜", stam: 50, tag: "buff 钓鱼之力一阶×25秒 · 自由烹饪" },
+      { name: "珍稀什锦饮", cat: "自由什锦", tool: "榨汁机", ing: "紫素菜/荤菜 + 素菜/荤菜（榨汁机可用紫贝类）", stam: 50, tag: "buff 大力敲伐一阶×6次 · 自由烹饪" },
+      { name: "珍稀什锦烧烤", cat: "自由什锦", tool: "烤箱", ing: "紫素菜/荤菜 + 素菜/荤菜", stam: 50, tag: "buff 钓鱼之力一阶×25秒 · 自由烹饪" },
+      { name: "梦幻什锦砂锅", cat: "自由什锦", tool: "煮锅", ing: "金素菜/荤菜 + 素菜/荤菜", stam: 110, tag: "high buff 轻盈潜行二阶×40秒 · 自由烹饪" },
+      { name: "梦幻什锦饮", cat: "自由什锦", tool: "榨汁机", ing: "金素菜/荤菜 + 素菜/荤菜（榨汁机可用金贝类）", stam: 110, tag: "high buff 大力播洒二阶×8次 · 自由烹饪" },
+      { name: "梦幻什锦烧烤", cat: "自由什锦", tool: "烤箱", ing: "金素菜/荤菜 + 素菜/荤菜", stam: 110, tag: "high buff 快速翻土二阶×70秒 · 自由烹饪" },
+      // 秘制菜 · 友邻/生日/节日 (25)
+      { name: "甜饼果茶", cat: "秘制", tool: "煮锅", ing: "小麦 + 水果", stam: 35, tag: "主线任务解锁（小铭v1.0记榨汁机，BWIKI实测煮锅）" },
+      { name: "竹香苹果冰", cat: "秘制", tool: "煮锅", ing: "紫色水果(田种) + 竹笋", stam: 60, tag: "buff 大力敲伐一阶×6次 · 云果秘方/最爱" },
+      { name: "独角仙米面包", cat: "秘制", tool: "煮锅", ing: "紫色稻米 + 水果", stam: 80, tag: "buff 大力敲伐一阶×6次 · 伊佐奇秘方/最爱" },
+      { name: "露营方便烤鱼", cat: "秘制", tool: "烤箱", ing: "紫色鱼 + 鱼", stam: 90, tag: "buff 钓鱼之力二阶×40秒 · 萨飞里秘方" },
+      { name: "云朵小饼干", cat: "秘制", tool: "烤箱", ing: "紫色小麦 + 奶", stam: 70, tag: "buff 快乐传递二阶 · 绵朵莉秘方/最爱" },
+      { name: "百果甜甜圈", cat: "秘制", tool: "烤箱", ing: "紫色水果(田种) + 小麦", stam: 80, tag: "buff 快乐传递二阶 · 缇卡秘方/最爱" },
+      { name: "冬虫夏草煲", cat: "秘制", tool: "煮锅", ing: "紫色蔬菜 + 蘑菇 + 竹笋", stam: 80, tag: "buff 大力播洒一阶×4次 · 多杰朗秘方/最爱" },
+      { name: "轰炸大菇肉", cat: "秘制", tool: "煮锅", ing: "紫色海鲜(海岸生物) + 蘑菇", stam: 90, tag: "buff 大力敲伐二阶×9次 · 热贝尔秘方/最爱" },
+      { name: "卡拉红汁炖肉", cat: "秘制", tool: "煮锅", ing: "紫色荤菜 + 谷物", stam: 90, tag: "buff 快速翻土二阶×70秒 · 哈佩诺秘方/最爱" },
+      { name: "地三鲜", cat: "秘制", tool: "煮锅", ing: "紫色茄子 + 土豆 + 辣椒", stam: 80, tag: "buff 大力播洒一阶×4次 · 鹤玉秘方/最爱" },
+      { name: "橙香桃包", cat: "秘制", tool: "煮锅", ing: "紫色小麦 + 黄色水果", stam: 80, tag: "buff 大力播洒一阶×4次 · 蛮蛮切磋/友邻特别玩法（小铭v1.0记烤箱，BWIKI实测煮锅）" },
+      { name: "红穗绛桃包", cat: "秘制", tool: "烤箱", ing: "紫色小麦 + 红色水果", stam: 80, tag: "buff 大力播洒一阶×4次 · 蛮蛮秘方" },
+      { name: "斑斓桃包", cat: "秘制", tool: "煮锅", ing: "紫色小麦 + 绿色水果", stam: 80, tag: "buff 快速翻土一阶×40秒 · 蛮蛮切磋/友邻特别玩法（小铭v1.0记烤箱，BWIKI实测煮锅）" },
+      { name: "蓝莓桃包", cat: "秘制", tool: "煮锅", ing: "紫色小麦 + 蓝色水果", stam: 80, tag: "buff 大力播洒一阶×4次 · 蛮蛮切磋/友邻特别玩法（小铭v1.0记烤箱，BWIKI实测煮锅）" },
+      { name: "潮汐优格", cat: "秘制", tool: "榨汁机", ing: "紫色水果(田种) + 贝类", stam: 90, tag: "buff 快速翻土二阶×70秒 · 纳蕾娜秘方" },
+      { name: "琉璃水果派", cat: "秘制", tool: "烤箱", ing: "紫色水果(田种) + 小麦 + 奶", stam: 80, tag: "buff 大力敲伐一阶×6次 · 友邻秘方/幻雪最爱" },
+      { name: "鲜莓慕雪蛋糕", cat: "秘制", tool: "烤箱", ing: "紫色小麦 + 草莓 + 奶 + 水果", stam: 90, tag: "玩家生日秘方" },
+      { name: "阳光菠菠蛋糕", cat: "秘制", tool: "烤箱", ing: "紫色小麦 + 菠萝 + 奶 + 水果", stam: 90, tag: "玩家生日秘方" },
+      { name: "原香醇麦蛋糕", cat: "秘制", tool: "烤箱", ing: "紫色小麦 + 小麦 + 奶 + 水果", stam: 90, tag: "玩家生日秘方" },
+      { name: "新春汤圆", cat: "秘制", tool: "煮锅", ing: "稻米 + 稻米", stam: 50, tag: "节日秘方" },
+      { name: "新春饺子", cat: "秘制", tool: "煮锅", ing: "谷物 + 鱼", stam: 60, tag: "节日秘方" },
+      { name: "羊羊得意糕", cat: "秘制", tool: "煮锅", ing: "水果 + 稻米", stam: 50, tag: "节日秘方" },
+      { name: "年有余庆羹", cat: "秘制", tool: "煮锅", ing: "鱼 + 稻米", stam: 60, tag: "节日秘方" },
+      { name: "姜饼曲奇", cat: "秘制", tool: "烤箱", ing: "蛋 + 奶 + 小麦", stam: 50, tag: "节日秘方 · 星礼节12.25–28找莫白对话学习" },
+      { name: "庆祝时刻蛋糕", cat: "秘制", tool: "烤箱", ing: "水果 + 谷物", stam: 50, tag: "友邻生日/友邻事件秘方（BWIKI记水果+谷物，小铭记水果+小麦）" },
+      // 8 奇迹盛宴 (8)
+      { name: "奇迹盛宴甜点塔", cat: "奇迹盛宴", tool: "煮锅/烤箱", ing: "做甜点类概率歪出（推荐麦烘蛋糕/竹香苹果冰/桃包）", stam: 180, tag: "high 金色奇迹 · 4级起触发(完美+9级均80~100道出1) · 售价200" },
+      { name: "奇迹盛宴瓦罐汤", cat: "奇迹盛宴", tool: "煮锅", ing: "做汤羹类概率歪出（推荐时鱼汤）", stam: 180, tag: "high 金色奇迹 · 4级起触发(完美+9级均80~100道出1) · 售价200" },
+      { name: "奇迹盛宴炸串碗", cat: "奇迹盛宴", tool: "煮锅/烤箱", ing: "做炸物类概率歪出（推荐裹裹虾炸鱼/烤薯饼/热贝尔轰炸大菇肉）", stam: 180, tag: "high 金色奇迹 · 4级起触发(完美+9级均80~100道出1) · 售价200" },
+      { name: "奇迹盛宴畅饮桶", cat: "奇迹盛宴", tool: "煮锅/榨汁机", ing: "做饮品类概率歪出（推荐煮锅和煦花果茶/榨汁机绚烂果汁）", stam: 180, tag: "high 金色奇迹 · 4级起触发(完美+9级均80~100道出1) · 售价200" },
+      { name: "奇迹盛宴大锅炖", cat: "奇迹盛宴", tool: "煮锅/烤箱", ing: "做炖菜类概率歪出（推荐蒸海鲜）", stam: 180, tag: "high 金色奇迹 · 4级起触发(完美+9级均80~100道出1) · 售价200" },
+      { name: "奇迹盛宴大烤串", cat: "奇迹盛宴", tool: "烤箱", ing: "做烧烤类概率歪出（推荐果酥烤鱼）", stam: 180, tag: "high 金色奇迹 · 4级起触发(完美+9级均80~100道出1) · 售价200" },
+      { name: "奇迹盛宴丰年饭", cat: "奇迹盛宴", tool: "煮锅/烤箱", ing: "做主食类概率歪出（推荐乡野粥/烤箱焗饭）", stam: 180, tag: "high 金色奇迹 · 4级起触发(完美+9级均80~100道出1) · 售价200" },
+      { name: "奇迹盛宴极火炒", cat: "奇迹盛宴", tool: "煮锅", ing: "做炒菜类概率歪出（推荐炒蟹贝）", stam: 180, tag: "high 金色奇迹 · 4级起触发(完美+9级均80~100道出1) · 售价200" },
+      // 3 失败保底 · 神秘菜肴 (3)
+      { name: "神秘的菜", cat: "失败保底", tool: "煮锅", ing: "无固定搭配炒/炖失败保底", stam: 10, tag: "失败保底 · 神秘的味道×180秒 · 售价10" },
+      { name: "神秘的果汁", cat: "失败保底", tool: "榨汁机", ing: "无固定搭配榨汁失败保底", stam: 10, tag: "失败保底 · 神秘的味道×180秒 · 售价10" },
+      { name: "神秘的烘焙", cat: "失败保底", tool: "烤箱", ing: "无固定搭配烘焙失败保底", stam: 10, tag: "失败保底 · 神秘的味道×180秒 · 售价10" }
+    ];
+
+    const ISLANDS = [
+      // 禾夏星海 v4.0 (12座 · 12座丰饶宝箱/12张创想卡 · 4解谜)
+      { zone: "禾夏v4.0", name: "① 湖心屿", items: ["青小丽花", "苹果树", "河鱼"], hasCard: true, chest: "拾穗阳伞 + 青风铃草种子 20", puzzle: "挖石拱桥旁蓝绿色矮脚大丽花，补种心形池塘花环空位", note: "常规5河鱼 / 丰富·丰饶7河鱼（缺费氏舌鳎）" },
+      { zone: "禾夏v4.0", name: "② 秋风屿", items: ["银杏树&种子", "栀子花丛", "昆虫"], hasCard: true, chest: "拾穗麦草地板 + 三色小丽花种子 3×5", note: "常规/丰富·丰饶5虫（昆虫全图鉴）" },
+      { zone: "禾夏v4.0", name: "③ 灰矿屿", items: ["风铃草×3", "苹果树", "昆虫"], hasCard: true, chest: "拾穗方桌 + 青紫罗兰种子 20", note: "常规2虫 / 丰富·丰饶0虫（矿物岛，昆虫全图鉴）" },
+      { zone: "禾夏v4.0", name: "④ 双滩屿(心海)", items: ["小丽花×3", "李子树", "海岸生物"], hasCard: true, chest: "拾穗黄昏秋千 + 橙小丽花种子 20", excl: "密毛龙虾", puzzle: "沿沙滩贝壳脚印走到大树草坪尽头用铲子挖掘", note: "常规5海鲜 / 丰富·丰饶7海鲜（缺太阳海星）" },
+      { zone: "禾夏v4.0", name: "⑤ 竹夜屿", items: ["竹子&种子", "杜鹃花丛", "昆虫", "河鱼"], hasCard: true, chest: "拾穗心形挂饰 + 青小丽花种子 20", excl: "费氏舌鳎（全图唯一刷新点！）", note: "常规/丰富·丰饶2虫3河鱼（昆虫、河鱼全图鉴）" },
+      { zone: "禾夏v4.0", name: "⑥ 蒜园屿", items: ["风铃草×3", "苹果树", "大蒜&种子", "河鱼"], hasCard: true, chest: "拾穗麦草桶 + 三色风铃草种子 3×5", puzzle: "推棋子：绿棋推绿格、黄棋推黄格，红棋无格推开即可", note: "常规/丰富·丰饶5河鱼（缺费氏舌鳎）" },
+      { zone: "禾夏v4.0", name: "⑦ 篝夜屿", items: ["紫罗兰×3", "苹果树", "海鱼"], hasCard: true, chest: "拾穗麦草垛 + 黄小丽花种子 20", excl: "蓝旗金枪鱼", note: "常规5海鱼 / 丰富·丰饶7海鱼（海鱼全图鉴）" },
+      { zone: "禾夏v4.0", name: "⑧ 海滨屿", items: ["小丽花×3", "苹果树", "昆虫"], hasCard: true, chest: "拾穗黄昏墙纸 + 黄风铃草种子 20", note: "常规5虫 / 丰富·丰饶7虫（昆虫全图鉴）" },
+      { zone: "禾夏v4.0", name: "⑨ 水车屿", adv: true, items: ["风铃草×6", "苹果树", "河鱼", "海鱼"], hasCard: true, chest: "拾穗长椅 + 粉紫罗兰种子 20", note: "常规2河3海 / 丰富·丰饶2河5海（缺费氏舌鳎、蓝旗金枪鱼）" },
+      { zone: "禾夏v4.0", name: "⑩ 礁石屿", adv: true, items: ["紫罗兰×3", "苹果树", "海岸生物"], hasCard: true, chest: "拾穗路灯 + 白风铃草种子 20", excl: "太阳海星", note: "常规5海鲜 / 丰富·丰饶7海鲜（缺密毛龙虾）" },
+      { zone: "禾夏v4.0", name: "⑪ 小屋屿", adv: true, items: ["紫罗兰×3", "李子树", "昆虫"], hasCard: true, chest: "拾穗椅 + 紫罗兰种子 20", note: "常规5虫 / 丰富·丰饶7虫（昆虫全图鉴）" },
+      { zone: "禾夏v4.0", name: "⑫ 花园之屿", adv: true, items: ["苹果树", "李子树", "昆虫"], hasCard: true, chest: "拾穗麦草围栏 + 三色紫罗兰种子 3×5", puzzle: "书架旁放3个玉米辉光盆栽（推开第3格黄棋子），共3颗漂流星", note: "3★岛常规7虫；v4.0生物表标无丰富/丰饶分级，宝箱汇总已记录创想卡" },
+      // 塔法星海 v4.0 (12座 · 12座丰饶宝箱/12张创想卡 · 3解谜)
+      { zone: "塔法v4.0", name: "① 夜岸屿", items: ["大花马齿苋×3", "龙血树&种子", "昆虫", "河鱼"], hasCard: true, chest: "向日葵躺椅 + 三色马齿苋种子 3×5", excl: "幽灵蛾、猫头鹰环蝶、草绳恐龙鱼、七彩水晶旗", note: "龙血树&种子首选此岛；常规/丰富·丰饶3虫2河鱼（昆虫、河鱼全图鉴）" },
+      { zone: "塔法v4.0", name: "② 矿谷屿", items: ["大花马齿苋×3", "芒果树", "昆虫"], hasCard: true, chest: "向日葵水井 + 紫百子莲种子 20", note: "常规2虫 / 丰富·丰饶0虫（矿物岛，缺猫头鹰环蝶、幽灵蛾）" },
+      { zone: "塔法v4.0", name: "③ 掌刺屿", items: ["美人蕉×3", "仙人掌&种子", "芒果树", "昆虫", "河鱼"], hasCard: true, chest: "向日葵遮阳伞 + 红美人蕉种子 20", excl: "七彩水晶旗（12.24置顶勘误）", note: "常规/丰富·丰饶3虫2河鱼（缺猫头鹰环蝶、幽灵蛾、草绳恐龙鱼）" },
+      { zone: "塔法v4.0", name: "④ 栅栏屿", items: ["芒果树", "牛油果树", "鹤望兰丛", "昆虫"], hasCard: true, chest: "向日葵茶几 + 蓝百子莲种子 20", puzzle: "用捕虫网抓住圆形木桩围栏里的螳螂", note: "常规5虫+螳螂 / 丰富·丰饶7虫+螳螂（缺猫头鹰环蝶、幽灵蛾）" },
+      { zone: "塔法v4.0", name: "⑤ 高瀑屿(流瀑)", items: ["美人蕉×3", "芒果树", "河鱼"], hasCard: true, chest: "向日葵砖火炉 + 橙美人蕉种子 20", excl: "七彩水晶旗（12.24置顶勘误）", note: "常规5河鱼 / 丰富·丰饶7河鱼（缺草绳恐龙鱼）" },
+      { zone: "塔法v4.0", name: "⑥ 小罐屿", items: ["大花马齿苋×3", "牛油果树", "河鱼", "海鱼"], hasCard: true, chest: "向日葵路灯 + 黄马齿苋种子 20", excl: "草绳恐龙鱼、角鳐", note: "与⑫陶罐之屿为两座岛；常规2河3海 / 丰富·丰饶2河5海（缺七彩水晶旗、虹彩鹦嘴鱼）" },
+      { zone: "塔法v4.0", name: "⑦ 港岸屿", items: ["百子莲×3", "牛油果树", "海鱼"], hasCard: true, chest: "向日葵拱门 + 白百子莲种子 20", excl: "虹彩鹦嘴鱼", note: "常规5海鱼 / 丰富·丰饶7海鱼（缺角鳐）" },
+      { zone: "塔法v4.0", name: "⑧ 果园屿", items: ["火龙果", "沙漠玫瑰", "牛油果树", "昆虫", "河鱼"], hasCard: true, chest: "向日葵砖水池 + 三色美人蕉种子 3×5", excl: "七彩水晶旗（12.24置顶勘误）", puzzle: "在砖炉旁空地格放入1个背包里的火龙果", note: "问田冲12级首选刷7火龙果；常规/丰富·丰饶2虫3河鱼（缺幽灵蛾/环蝶/草绳恐龙鱼）" },
+      { zone: "塔法v4.0", name: "⑨ 蓝洞屿", adv: true, items: ["百子莲×3", "牛油果树", "海岸生物"], hasCard: true, chest: "向日葵流水池 + 紫马齿苋种子 20", note: "常规5海鲜 / 丰富·丰饶7海鲜（缺雀尾螳螂虾）" },
+      { zone: "塔法v4.0", name: "⑩ 夜虫屿", adv: true, items: ["百子莲×3", "芒果树", "牛油果树", "昆虫"], hasCard: true, chest: "向日葵编织吊椅 + 黄美人蕉种子 20", excl: "幽灵蛾、猫头鹰环蝶", note: "常规5虫 / 丰富·丰饶7虫（昆虫全图鉴）" },
+      { zone: "塔法v4.0", name: "⑪ 夜市屿", adv: true, items: ["美人蕉×3", "芒果树", "牛油果树", "海岸生物"], hasCard: true, chest: "向日葵双耳陶罐 + 白马齿苋种子 20", excl: "雀尾螳螂虾", note: "常规5海鲜 / 丰富·丰饶7海鲜（海鲜全图鉴）" },
+      { zone: "塔法v4.0", name: "⑫ 陶罐之屿", adv: true, items: ["2白百子莲", "蓝百子莲", "2橙美人蕉", "紫大花马齿苋", "牛油果树", "河鱼"], hasCard: true, chest: "向日葵彩绘陶罐 + 三色百子莲种子 3×5", puzzle: "按棋子颜色种花：蓝百子莲、白百子莲(浅绿)、紫大花马齿苋(粉)、橙美人蕉(黄)", note: "3★岛常规7河鱼（缺草绳恐龙鱼）；v4.0生物表标无丰富/丰饶分级" },
+      // 沐雪季星海 v4.0 (12座 · 全12宝箱均掉红白冰凌花种各5 · 8张挂画创想卡+4无卡 · 4解谜)
+      { zone: "沐雪v4.0", name: "① 雪矿屿", items: ["紫罗兰×3", "杉树", "昆虫"], hasCard: true, card: "紫罗兰挂画", chest: "紫罗兰挂画 + 白红冰凌花种子×5", note: "常规2虫 / 丰富·丰饶7矿0虫" },
+      { zone: "沐雪v4.0", name: "② 雪莓屿", items: ["冰凌花×4", "蓝莓", "李子树", "昆虫", "河鱼"], hasCard: true, card: "黄小丽花挂画", chest: "黄小丽花挂画 + 白红冰凌花种子×5", puzzle: "挖粉色八角砖上孤立蓝莓，移栽至上方花坛空位", note: "普通多挖1白冰凌花+蓝莓；常规/丰富·丰饶4虫1河鱼" },
+      { zone: "沐雪v4.0", name: "③ 田园屿", items: ["风铃草×3", "李子树", "昆虫"], hasCard: true, card: "青风铃草挂画", chest: "青风铃草挂画 + 白红冰凌花种子×5", note: "单一7虫丰饶岛（冲48生物称号）；v4.0已无苹果树" },
+      { zone: "沐雪v4.0", name: "④ 雪泉屿", items: ["风铃草×3", "迎客松&种子", "昆虫", "河鱼"], chest: "无创想卡（仅白红冰凌花种子×5）", puzzle: "捡地面雪球砸向池塘边的小雪人雕像（给雪怪挠痒痒）", note: "产迎客松与寒松木(鹤玉升屋刚需)；常规/丰富·丰饶2虫3河鱼" },
+      { zone: "沐雪v4.0", name: "⑤ 路之屿", items: ["冰凌花×3", "苹果树", "海鱼"], hasCard: true, card: "白风铃草挂画", chest: "白风铃草挂画 + 白红冰凌花种子×5", note: "单一7海鱼丰饶岛（冲海鱼图鉴）" },
+      { zone: "沐雪v4.0", name: "⑥ 小湖屿", items: ["小丽花×3", "苹果树", "河鱼"], hasCard: true, card: "粉月季挂画", chest: "粉月季挂画 + 白红冰凌花种子×5", note: "单一7河鱼丰饶岛（冲河鱼图鉴）" },
+      { zone: "沐雪v4.0", name: "⑦ 松泉屿", items: ["冰凌花×3", "迎客松&种子", "昆虫", "河鱼"], chest: "无创想卡（仅白红冰凌花种子×5）", puzzle: "挖胡萝卜旁中型迎客松树苗，补种至中间音符空地格", note: "产冰凌花×3与迎客松/寒松木；常规/丰富·丰饶2虫3河鱼" },
+      { zone: "沐雪v4.0", name: "⑧ 海滩屿", items: ["冰凌花×3", "苹果树", "海岸生物"], hasCard: true, card: "琉璃小灰蝶挂画", chest: "琉璃小灰蝶挂画 + 白红冰凌花种子×5", note: "单一7海鲜丰饶岛（冲赶海图鉴）" },
+      { zone: "沐雪v4.0", name: "⑨ 雪涛屿", adv: true, items: ["冰凌花×3", "杉树", "河鱼", "海鱼"], hasCard: true, card: "青带凤蝶挂画", chest: "青带凤蝶挂画 + 白红冰凌花种子×5", note: "常规2河3海 / 丰富·丰饶2河5海" },
+      { zone: "沐雪v4.0", name: "⑩ 雪原屿", adv: true, items: ["冰凌花×4", "苹果树", "昆虫"], chest: "无创想卡（仅白红冰凌花种子×5）", note: "单一7虫丰饶岛；摸完本侧站草垛苹果树间点「脱离」卡对岸采齐三色" },
+      { zone: "沐雪v4.0", name: "⑪ 龙虾屿", adv: true, items: ["紫罗兰×4", "苹果树", "海岸生物"], hasCard: true, card: "报喜斑粉蝶挂画", chest: "报喜斑粉蝶挂画 + 白红冰凌花种子×5", note: "单一7海鲜丰饶岛(含2%第4级稀有·21次保底)；⚠️疑似有bug宝箱可能不刷" },
+      { zone: "沐雪v4.0", name: "⑫ 雪栈之屿(三星)", adv: true, items: ["黄小丽花×5", "苹果树", "昆虫", "河鱼"], chest: "无创想卡（仅白红冰凌花种子×5）", puzzle: "①推雪球沿粉赛道撞雪人；②广场砸3座雪人；③碎右雪岩跨水跳进沉降花园（3颗星）", note: "3★岛常规5虫2河鱼；v4.0生物表标无丰富/丰饶分级" }
+    ];
+
+    const NEIGHBORS = [
+      { name: "云果（种植家）", bday: "9月19日", loc: "禾夏/塔法 初始", fav: "外婆菜饭、竹子、竹香苹果冰、苹果", like: "农牧装饰、神秘菜肴、竹制、红色、绿色、肥料", hate: "黑色、塑料", func: "作物浇水 / 蔬果作物园" },
+      { name: "伊佐奇（斗虫训练师）", bday: "7月22日", loc: "禾夏初始 / H83", fav: "独角仙、独角仙米面包、野趣犬屋、黄金大兜丸雕像", like: "木制、甲虫、街道/户外装饰、运动、黄色", hate: "古典、水生生物/鱼", func: "传奇斗虫对战" },
+      { name: "萨飞里（探险向导）", bday: "8月8日", loc: "塔法初始 / T31", fav: "手作虎斑猫玩偶、拾穗麦草垛、落日原风滚草、骄阳橙运动鞋、黄花仙人球盆栽（勘误非黄金）", like: "棕色、烧烤、藤草/天然纤维", hate: "果蔬沙拉、浴缸、饮品", func: "特别合作探险" },
+      { name: "绵朵莉（玩偶设计师）", bday: "7月5日", loc: "诺森 / 沐雪季限定", fav: "云朵小饼干、杂草、毛绒天空玩偶、眠月睡袍", like: "含番茄、玩偶、白色、蓝色、连衣裙、鲜花", hate: "含海鲜、海岸生物、金属", func: "兑换玩偶（季末前须2遇+2级才能入住）" },
+      { name: "幻雪（神秘学者）", bday: "9月9日", loc: "诺森（主线核心）", fav: "琉璃水果派、星野礼服裙、羽笔星空书", like: "蝴蝶、书架、书桌、紫色", hate: "海岸生物、菠萝", func: "主线核心友邻" },
+      { name: "多杰朗（制帽师）", bday: "5月2日", loc: "禾夏H83 星海", fav: "冬虫夏草煲、牧流云制帽箱", like: "含海鲜、头部饰品、橙色、浪漫、烧烤、红色、藤草（每日可买帽）", hate: "甲虫/昆虫、金属", func: "制帽师的好运帽" },
+      { name: "鹤玉（温泉馆老板）", bday: "2月15日", loc: "禾夏 / 沐雪季限定", fav: "地三鲜、得闲茶炉、迎客松种子、鹤长生书法组", like: "水景、浴缸、甜点、白色、黑色", hate: "荤菜（三测曾记含鱼/海鲜）", func: "温泉馆老板（沐雪季限定 · 须2遇+2级）" },
+      { name: "哈佩诺（星海巡查员）", bday: "12月7日", loc: "塔法T31 星海", fav: "卡拉红汁炖肉、有电充电桩、泊光充能书柜、泊光启航氛围灯（三测观穹望远镜未列1.0喜爱）", like: "彩色、木制、炖菜、眼镜（小铭图亦记石制）", hate: "玻璃、笔记本电脑", func: "趣味交通问答" },
+      { name: "热贝尔（宝石小匠）", bday: "2月9日", loc: "诺森 / 沐雪季限定", fav: "流金石、轰炸大菇肉", like: "冰箱、石制、绿色、荤菜、青色", hate: "古典、塑料、素菜", func: "好运猜石（季末前须2遇+2级）" },
+      { name: "缇卡（农学生）", bday: "8月16日", loc: "塔法T31 星海", fav: "时尚黑猫眼墨镜、果果乐实验箱、牛油果、百果甜甜圈", like: "农牧装饰、含水果、木制、树生水果、毛线/纱线、绿色", hate: "学术用品、杂草", func: "除草实践课" },
+      { name: "蛮蛮（武打演员）", bday: "2月22日", loc: "禾夏H83 星海", fav: "专业放映机、桃林侠风木人桩、桃林侠风梅花桩", like: "含水果、拖鞋、白色、黑色", hate: "浅黄循环回收箱、辣椒", func: "咏春切磋（出桃包秘方）" },
+      { name: "墨尔斯（万象馆长）", bday: "12月8日", loc: "生态屋 / 万象馆", fav: "捐赠新生物领万象礼券 + 每日生态问答（答错可无限重选）", like: "12月8日生日对话领限定蛋糕（须建成万象馆）· 初访万礼馆为露卡树升7级前置", hate: "无赠礼与亲密度面板（不可送礼；可换装/脱帽，先给艾莎莎尼换装解锁）", func: "万象馆捐赠 · 每日问答 · 鲁弗斯万礼馆(250券优先换万象花园套组领300足迹)" },
+      { name: "纳蕾娜（作曲家·隐藏）", bday: "6月8日", loc: "终测名册 / 海潮星屿", fav: "碎贝壳（秘方：潮汐优格）", like: "浴缸、淋浴设施、蓝色、艺术", hate: "辣椒类、时钟", func: "海潮星屿/潮音导引（后续实装）" }
+    ];
+
+    const HOUSE_UPGRADES = [
+      { zone: "初始", name: "云果", mats: "树胶 ×10、碎木 ×15" },
+      { zone: "禾夏", name: "伊佐奇", mats: "树胶 ×10、铁矿 ×10、碎木 ×20" },
+      { zone: "禾夏", name: "多杰朗", mats: "碎木 ×20、原木 ×10、树胶 ×10" },
+      { zone: "禾夏", name: "蛮蛮", mats: "原木 ×15、树胶 ×10、银杏木 ×10" },
+      { zone: "塔法", name: "萨飞里", mats: "树胶 ×10、铁矿 ×10、猴面包木 ×8" },
+      { zone: "塔法", name: "哈佩诺", mats: "仙人掌纤维 ×10、树胶 ×10、龙血木 ×15" },
+      { zone: "塔法", name: "缇卡", mats: "龙血木 ×10、热木 ×15、树胶 ×10" },
+      { zone: "沐雪季(限定)", name: "绵朵莉", mats: "石英 ×10、杉木 ×15、树胶 ×10" },
+      { zone: "沐雪季(限定)", name: "热贝尔", mats: "铁矿 ×10、树胶 ×10、石英 ×10" },
+      { zone: "沐雪季(限定)", name: "鹤玉", mats: "原木 ×15、寒松木 ×10(沐雪季④雪泉屿/⑦松泉屿专属)、树胶 ×10" }
+    ];
+
+    const INTIMACY_LEVELS = [
+      { lv: 1, stage: "点头之交", unlock: "交换联络方式，可在星湾查看友邻信息" },
+      { lv: 2, stage: "点头之交", unlock: "随心会面，可在星湾邀请来访（沐雪季友邻季末保留门槛：2遇+2级；解锁绵朵莉换玩偶/多杰朗抽帽）" },
+      { lv: 3, stage: "同频友伴", unlock: "邀请入住" },
+      { lv: 4, stage: "同频友伴", unlock: "日常合影（解锁热贝尔猜石/缇卡除草）" },
+      { lv: 5, stage: "同频友伴", unlock: "推荐穿搭 + 该友邻协助能力" },
+      { lv: 6, stage: "心之牵绊", unlock: "米友家装（解锁定居强化 · 哈佩诺问答/蛮蛮切磋）" },
+      { lv: 7, stage: "心之牵绊", unlock: "邀约同行" },
+      { lv: 8, stage: "灵魂羁绊", unlock: "专属设施 + 培育友谊之花 + 专属称号（伊佐奇斗虫）" }
+    ];
+
+    const COMPANION_BONDS = [
+      { name: "云果", skill: "苗情巡视", effect: "农田附近自动标出缺水/缺肥/生虫的作物", settle: "农田弱催熟+回润；自动浇水；作物产量与果酱收益提升" },
+      { name: "纳蕾娜", skill: "潮音导引", effect: "海边提示荧光水母与声纹贝聚集点，不消耗赶海次数与饵料", settle: "海岸荧光海浪；黄昏合奏吸引海洋生物，每日获特殊水产与声纹材料" },
+      { name: "绵朵莉", skill: "絮风导引", effect: "提示晨露草与漂浮棉籽位置，野花稀有产出提升、除草更快", settle: "解锁手作工坊，材料换玩偶家具；玩偶制作时间 -20%" },
+      { name: "萨飞里", skill: "勘探向导", effect: "挖矿稀有矿石概率提升、钓鱼等待时间缩短（二测记录）", settle: "待公测进一步实测完善" }
+    ];
+
+    const AFFINITY_POINTS = [
+      { action: "每日第1次闲聊", pts: "+2", note: "每天首次与该友邻对话固定获得 2 点亲密度。" },
+      { action: "每日送礼", pts: "+1 ~ +4", note: "赠送喜好词条通常 +2~+3，最爱「红标」道具最高 +4（礼物纸包装可再+1）；一般物品 +1。" },
+      { action: "每周2次聚餐", pts: "+1 / 次", note: "每周最多 2 次邀约聚餐，每次稳定增加 +1 亲密度。" },
+      { action: "小栖地建设", pts: "+3", note: "按下方各友邻「小栖地」家具清单摆齐并完成互动可获 +3。" },
+      { action: "米友家装（心愿家装）", pts: "+5", note: "基础室内家装完成后，约有 5 天冷却（CD）才会触发心愿家装。" },
+      { action: "友邻任务", pts: "待实测补全", note: "友邻气泡委托任务与星海初遇交互均会提供好感进度。" },
+      { action: "互动事件（小技巧）", pts: "额外加成", note: "礼物纸(10杂草)=+1；星海偶遇已入住友邻不占当日新友邻坑位；送家具回礼可随机刷图鉴。" }
+    ];
+
+    const HABITAT_REQUIREMENTS = [
+      { neighbor: "云果", habitat: "田野悠闲地", items: "守耕稻草人(手工制作)、收获蔬果堆(格连商店第3天解锁)、桌子×1、作物植株×4", tip: "守耕稻草人【备忘所需】也会出售；收获蔬果堆第3天【备忘所需】必给。" },
+      { neighbor: "伊佐奇", habitat: "大兜丸乐园地", items: "树、树生水果、桌子、座椅", tip: "基础自然素材，无需特意收集。" },
+      { neighbor: "多杰朗", habitat: "夕阳入海观赏地", items: "条纹沙滩躺椅(格连商店)、桌子×1、炖菜×1", tip: "提前留意格连商店的「条纹沙滩躺椅」。" },
+      { neighbor: "蛮蛮", habitat: "桃林休憩地", items: "禾夏花树、桌子×1、甜点菜肴×1", tip: "塔法玩家需在解锁高山区域后，去禾夏格连商店购买「禾夏花树」树种。" },
+      { neighbor: "萨飞里", habitat: "探险体验露营地", items: "绿色街心遮阳伞(格连商店)、落日原烤鱼架(手工制作)", tip: "遮阳伞【备忘所需】会出售；落日原烤鱼架需通过友邻互动获取创想卡。" },
+      { neighbor: "缇卡", habitat: "果蔬杂交试验地 / 户外远眺休憩地", items: "①树×1、桌子×1、蔬菜株×4；②花株×6、座椅×1、照明家具×1", tip: "两处小栖地均使用常见花蔬与基础家具，无需特意收集。" },
+      { neighbor: "热贝尔", habitat: "稀奇石头鉴赏地", items: "晶石收藏柜(格连商店)、照明家具×1、树×1", tip: "晶石收藏柜在【备忘所需】必定出售。" },
+      { neighbor: "绵朵莉", habitat: "玩偶灵感取材地", items: "花株×6、座椅×1、玩偶×1", tip: "常见花株与玩偶即可，无需特意收集。" },
+      { neighbor: "鹤玉", habitat: "临水静坐之地", items: "简单藤编蒲团(格连商店)、树×1、灌木×4", tip: "简单藤编蒲团在【备忘所需】必定出售。" }
+    ];
+
+    const REDEEM_CODES = {
+      cn: [
+        { code: "XBGD1204", reward: "奇物海哨 ×10（核心抽卡，至2027-01-03 10:00）" },
+        { code: "XBGDGOGO", reward: "奇物海哨 ×5（官方冬日赠礼·新增！至2027-01-05 23:59）" },
+        { code: "HANVT5WDAL86", reward: "碎钱 ×300、足迹 ×200（米游社群星垒梦活动）" },
+        { code: "MWDX1204", reward: "小海哨 ×1、露芽 ×60（重点别漏！）" },
+        { code: "XBGD1204CC", reward: "开服小礼（碎钱×100、石英×1、碎石×10等）" },
+        { code: "XBGD666", reward: "碎钱 ×50、碎木/木材 ×3" },
+        { code: "XBGDYYDS", reward: "碎钱 ×50、碎石 ×3" },
+        { code: "XBGDmysGZ", reward: "米游社专属头像" },
+        { code: "XBGDbzYY", reward: "B站专属头像" },
+        { code: "XBGDtapHP", reward: "TapTap专属头像" },
+        { code: "XBGDhykbFX", reward: "好游快爆专属头像" },
+        { code: "XBGDwbTT", reward: "微博专属头像" },
+        { code: "XBGD4399ICON", reward: "4399游戏盒专属头像" },
+        { code: "XBGDKLxhs", reward: "小红书专属头像" },
+        { code: "XBGDdyHAO", reward: "抖音专属头像" }
+      ],
+      global: [
+        { code: "PEPXMAS1225", reward: "Lucasprout 露芽 ×20、Green Sparkler 绿色烟火棒 ×2（🎄12.24圣诞新增！至2026-12-31 23:59优先兑）" },
+        { code: "PTPL1204", reward: "Curio Sea Whistle 奇物海哨 ×10（至2027.01.03 10:00，即将到期！）" },
+        { code: "PTPLCOZYGIFT", reward: "Curio Sea Whistle 奇物海哨 ×5（官方冬日赠礼，至2027.01.05 23:59）" },
+        { code: "PTPL1204LIFE3", reward: "Quartz 石英 ×3（12.10新增）" },
+        { code: "EB6BZW2FK4YV", reward: "Sea Whistle 小海哨 ×1、Lucasprout 露芽 ×60（至2027.02.24）" },
+        { code: "PTPL1204COZY", reward: "Lucasprout 露芽 ×60（部分源另记石英×3，至2027.02.24）" },
+        { code: "CUPTPL1204", reward: "Dough 碎钱 ×100、Quartz 石英 ×1、Stone 碎石 ×10（至2027.02.24）" },
+        { code: "PTPL1204CHIITAN", reward: "Dough 碎钱 ×100、Quartz 石英 ×2（至2027.02.24）" },
+        { code: "PTPL1204SMURFS", reward: "Dough 碎钱 ×100、Flamewood 热木 ×10（至2027.02.24）" },
+        { code: "PTPL1204LOOPY", reward: "Dough 碎钱 ×100、Iron Ore 铁矿石 ×2（至2027.02.24）" },
+        { code: "PTPL1204WINX", reward: "Dough 碎钱 ×100、Raw Timber 原木 ×10（至2027.02.24）" },
+        { code: "PTPL1204GA", reward: "Dough 碎钱 ×100、Broken Wood 碎木 ×10、Stone 碎石 ×8（至2027.02.24）" },
+        { code: "PTPL1204LIFESIM", reward: "Dough 碎钱 ×100、Broken Wood 碎木 ×10、Stone 碎石 ×8（至2027.02.24）" },
+        { code: "PTPL1204PLANET", reward: "Dough 碎钱 ×100、Broken Seashell 碎贝壳 ×10（至2027.02.24）" },
+        { code: "PTPL1204MIRALA", reward: "Dough 碎钱 ×100、Broken Wood 碎木 ×10（至2027.02.24）" },
+        { code: "PTPL1204MUFFIN", reward: "Dough 碎钱 ×100、Broken Wood 碎木 ×10（至2027.02.24）" }
+      ]
+    };
+
+    // 全部 83 期视频档案（公测开服实况 32 期 + 往期系列 51 期 · 含 12.20-12.24 最新 5 期）
+    const VIDEOS = [
+      { bv: "BV1xkSszsEfH", title: "最强星球装饰！比焕彩果王还稀有的琉璃焕彩！青云小麦&蓝霜辣椒", date: "2026-12-24", dur: "03:04", phase: "公测开服实况", note: "12.24最新！实测青云小麦/青云水稻/蓝霜辣椒3种1天作物琉璃焕彩；归纳4条结论：周围花色仅概率倾向非决定性、雪天照出青云小麦、多用精品提质肥、高品金花无明显加成。" },
+      { bv: "BV1kxUSzEEzB", title: "全网首发重大发现！36个丰饶宝箱全收集！星海旅行生物图鉴攻略", date: "2026-12-23", dur: "03:20", phase: "公测开服实况", note: "12.23重大发现+12.24置顶勘误！推翻仅14岛有宝箱旧结论，实测全36岛均有丰饶宝箱（32张创想卡+沐雪12岛全掉红白冰凌花种各5，⑪龙虾屿疑似不刷Bug），弹幕勘误无8次硬保底(最多10次才出)；校正常驻岛屿专属生物(费氏舌鳎仅⑤竹夜、七彩水晶旗1/3/5/8岛等)。" },
+      { bv: "BV1u1UozUE8s", title: "教你成为杏鲍菇资深钓鱼佬：看水花分辨品质！", date: "2026-12-21", dur: "01:44", phase: "公测开服实况", note: "12.21钓鱼焚诀！看咬钩瞬间初始水花频率辨金鱼(金鱼爆大量高频水花，仅花尾燕魟例外为常规水花)；鱼扑腾即松手；勘误仅三大鱼(鳇鱼/鳄雀鳝/巨骨舌鱼)真正秒断线，金鳟红鲑断线较慢。" },
+      { bv: "BV19jUWzbEXf", title: "摸花大会顺利成功！为什么我喜欢玩星布谷地！种星人好可爱", date: "2026-12-20", dur: "02:12", phase: "公测开服实况", note: "12.20联机摸花解锁图鉴实况；评论补充魔发泡泡每月限换2次(共20金花，出4株金花摘5次或5株摘4次即够，无需焦虑)。" },
+      { bv: "BV1iDUHztEPH", title: "这么快就出焕彩果王？不止一位！快来学习大佬经验【星布谷地】", date: "2026-12-20", dur: "03:00", phase: "公测开服实况", note: "12.20首批问田12级焕彩果王6例布局汇总(春翠辣椒×2/春翠小麦/湖青大蒜/湖青小麦/芝粉水稻)；早期晴天推测后于12.24雪天样本更新修正。" },
+      { bv: "BV1JTU5zyEMb", title: "究极稀有的焕彩果王！如何摆放？问田快速满级【星布谷地】", date: "2026-12-19", dur: "04:16", phase: "公测开服实况", note: "12.19期！问田冲12级三大核心：果园屿火龙果/雪莓屿蓝莓、田留1株果王、1天作物配硕果肥；整理全蔬果普通焕彩与琉璃焕彩果王名称（紫霓/黄雾/蓝霜/青云/炽阳）。" },
+      { bv: "BV1nvUhz8EUm", title: "满级毕业种星人！超有仪式感！主线完结撒花~", date: "2026-12-18", dur: "01:13", phase: "公测开服实况", note: "12.18最新！展示主线完结与流星雨大合照仪式感剧情，公测最终剧情额外多给露卡，比三测提前约一周满级毕业。" },
+      { bv: "BV144mfz1Egn", title: "全生物图鉴毕业攻略！教你隐藏特殊刷新条件【星布谷地】", date: "2026-12-17", dur: "03:44", phase: "公测开服实况", note: "12.17第三版勘误！巨骨舌鱼在塔法河流、海草龙鱼夜晚近海(小影)；底草=1层/友邻中心=2层/山地湖&虫=3层+；瀑布下须7格水；公测暂缺雨天生物；列S级最难4生物(翻车鲀/姬蓝星天牛/红星蓝弄蝶/曙凤蝶)。" },
+      { bv: "BV1RymRzmEE4", title: "咋还不出金花？停止杂交初始星球花！冰凌花摆放思路", date: "2026-12-17", dur: "03:28", phase: "公测开服实况", note: "12.17重大辟谣！修改QA Q5：杂交失败复制出的蓝紫花同样占用每日上限(蓝10/紫8/金6)，停种初始星球花防挤占名额；大花马齿苋黄7围1效率高于奶桃自交(8朵全浇水)；妮妙10金花换魔发泡泡(月2次)。" },
+      { bv: "BV1syUTzKEC2", title: "70天沐雪季该去哪个岛？星海旅行最详细规划【星布谷地】", date: "2026-12-15", dur: "04:11", phase: "公测开服实况", note: "12.15期！发布星海规划v1.2与QA v1.1：纠错「枯竭」仅限当次铲植(可直返航、再登岛回满)与单一7生物丰饶岛攻略。（旧14宝箱结论已于12.23 BV1kxUSzEEzB升级为全36岛丰饶宝箱！）" },
+      { bv: "BV1AFUAzDEzB", title: "关键提醒：开始攒足迹！圣诞主题节日：限时服装家具&礼物交换", date: "2026-12-15", dur: "01:37", phase: "公测开服实况", note: "12.15最新！星礼节(12.16–28)需提前攒足迹买限时服装家具；置顶勘误：限时家具无法点喜爱保存！每日3气球掉落可重复家具或材料。" },
+      { bv: "BV1xoCUz6Ej3", title: "露卡树上限完全解锁！37级老玩家教你快速升级：隐藏成就焚诀", date: "2026-12-14", dur: "02:55", phase: "公测开服实况", note: "12.14最新！Lv.29满耕地/Lv.31解10友邻/Lv.38满级毕业(最后2级卡75露卡瓶，三测D21集齐)；置顶附沐雪季12岛常规/丰富/丰饶生物数量表。" },
+      { bv: "BV12NCyzfExT", title: "沐雪季重大发现！高效获取限定称号：还要一直去雪莓屿么？", date: "2026-12-13", dur: "03:20", phase: "公测开服实况", note: "12.13最新！实测沐雪季丰富/丰饶生物数量规律，冲48种限定称号后期避开双生物混合岛，转刷单一7生物丰饶岛。" },
+      { bv: "BV1gjCCzYExg", title: "我不是灶神：全网首个烹饪满级！全菜谱汇总&完美发光料理", date: "2026-12-13", dur: "01:57", phase: "公测开服实况", note: "12.13最新！发烹饪QA v1.1：首次经验蓝10/紫25/金50，4阶熟练度(5/20/25次)完美1.2x发光必成，9级+完美平均80–100道出1奇迹；提醒虾不含龙虾、海鲜不含鱼类、榨汁机什锦饮限生物贝类。" },
+      { bv: "BV1Lzywz8EZ6", title: "150杂草=6露卡！原来星布谷地最有用是杂草？星海实用技巧", date: "2026-12-12", dur: "02:23", phase: "公测开服实况", note: "12.12期！150杂草做30友情礼盒得6露卡瓶；礼物纸需10杂草；绵朵莉最爱杂草；置顶附12.11 v1.0全菜谱，UP主获全网首个Lv.10「厨艺燃灶神」。" },
+      { bv: "BV1a2CtzoEEe", title: "【星布谷地】全网最详细好感提升焚诀！隐藏技巧教你加速满级", date: "2026-12-11", dur: "04:51", phase: "公测开服实况", note: "12.11期！闲聊+2/送礼+1~4(红标+4、礼物纸+1)/聚餐+1/小栖地+3/米友家装+5(5天CD)；星海偶遇已入住友邻不占新坑位；置顶附9友邻小栖地/升级材料与好感来源表，勘误萨飞里喜「黄花仙人球盆栽」。" },
+      { bv: "BV1XECszEEvP", title: "冰凌花去哪个岛最赚！沐雪季星海旅行必看！资源点位&解谜", date: "2026-12-11", dur: "02:40", phase: "公测开服实况", note: "12.11期！公开沐雪季v3.3三区域全36岛地图(删去③田园屿公测不出的苹果树)；普通稳出优先②雪莓屿(多1白冰凌花+蓝莓)，④雪泉/⑦松泉产迎客松与寒松木；热评技巧：⑩雪原屿草垛苹果树间点「脱离」卡进对岸采齐三色。" },
+      { bv: "BV1PkC7zSE88", title: "星布谷地第八天避坑！地形编辑开造渔场虫场&沐雪季全球同步上线", date: "2026-12-10", dur: "03:04", phase: "公测开服实况", note: "12.10期！Day8解锁地形编辑(可建鱼场/虫场)与沐雪季同步机制；置顶补充：陨星矿家具图纸做到对应任务阶段自动解锁，直接制作即可。" },
+      { bv: "BV1x6C6zJE21", title: "手把手教你速出金花！每月赚360星果（原石）备战沐雪季冰凌花", date: "2026-12-10", dur: "03:36", phase: "公测开服实况", note: "12.10期！实测马齿苋可杂交出金花，更新QA v1.1(日上限蓝10/紫8/金6，优先级冰凌花>大花马齿苋>紫罗兰≈风铃草>美人蕉)；置顶附10组白紫/白嫣红马齿苋星蓝图码（勘误9:3视频少放2株但蓝图码无误）。" },
+      { bv: "BV19jCizJEBR", title: "【星布谷地】每天白赚三张奖券～社交小活动：转盘车启动！欧服下一天", date: "2026-12-09", dur: "02:40", phase: "公测开服实况", note: "12.9期！社交小活动「转盘车」每日白赚3张抽奖券；置顶重要提醒：记得留1只步甲虫给次日任务。" },
+      { bv: "BV17bCvzpEK6", title: "少走弯路！鲜花杂交大量隐藏机制！助力快速获得金花【星布谷地】", date: "2026-12-09", dur: "02:41", phase: "公测开服实况", note: "【12.17已辟谣】原称复制出花免计上限有误，BV1RymRzmEE4已修正为蓝紫复制同样占每日上限！星球花与星海花共用每日上限；带幼苗图标路面（原始沙土路/耕种土路）及区域负载满均不阻挡杂交。" },
+      { bv: "BV1pvCFzhEAb", title: "【星布谷地】爆肝50小时！烹饪9级菜谱全解锁！10w最大别墅", date: "2026-12-08", dur: "02:34", phase: "公测开服实况", note: "12.8期！公测最大别墅降至10w碎钱；置顶附烹饪1–9级图鉴（含紫色水果田种说明）及友邻房屋升级材料一图流。" },
+      { bv: "BV1vNkZzVEE5", title: "【星海旅行】别再浪费星锚了！先探哪个岛？要不要等沐雪季", date: "2026-12-08", dur: "04:08", phase: "公测开服实况", note: "12.8期！公布第二版星海24岛完整地图（禾夏12+塔法12，现已迭代至v3.3含沐雪12岛）+阿城10岛丰饶宝箱；附星锚规划建议。" },
+      { bv: "BV1oTkDzZE1m", title: "【星布谷地】玩家间资源交换！互帮互助解锁图鉴~欧服第五天抢先看", date: "2026-12-07", dur: "03:43", phase: "公测开服实况", note: "12.7最新！欧服Day5寄售架玩家间资源交换实况；置顶详答囤星锚、刷马齿苋冲每月20金花(2个180星果魔发泡泡)与塔法8号果园屿刷火龙果策略。" },
+      { bv: "BV1zrkUzoE59", title: "【星布谷地】鲜花杂交必看焚诀！目标金花！星蓝图一键摆放抄作业", date: "2026-12-07", dur: "03:06", phase: "公测开服实况", note: "12.7最新！详解鲜花杂交与冲金花思路；置顶附14组国服星蓝图一键摆放码（花苞6组+鲜花8组）。" },
+      { bv: "BV1c9CMzHE5G", title: "【星布谷地】第四天终于能星球建设 移动房屋！高山区域解锁 欧服内容抢先看", date: "2026-12-06", dur: "03:26", phase: "公测开服实况", note: "12.6最新！欧服Day4解锁星球建设/移动房屋/高山区域/新格连；礼物纸包礼+1亲密；墨尔斯每日问答；置顶附第三日清单/小栖地4-8级家具/v1.2菜谱。" },
+      { bv: "BV1XCCNz8Eft", title: "【星布谷地】高效赚钱焚诀！开荒必看！吃什么料理性价比高？", date: "2026-12-06", dur: "03:44", phase: "公测开服实况", note: "12.6期！仅5k升房影响第8天主线（5w/大别墅10w[三测15w]均非刚需）；赶海做蒸海鲜最赚；回体首选和煦花果茶/紫鱼果香鱼壶/肉饼蒸蛋。" },
+      { bv: "BV1CKkezsEcP", title: "【星布谷地】开荒升级必看：第二天新的避坑点！小栖地5级/烹饪6级/5k房屋升级！", date: "2026-12-05", dur: "05:07", phase: "公测开服实况", note: "欧服Day3前瞻+国服Day2避坑；置顶附v1.1菜谱及v1.2星海旅行一图流；勘误铲土堆要第3天。" },
+      { bv: "BV1nCk8zCEkc", title: "【星布谷地】星海旅行必看攻略！全岛屿点位地图！优先探索岛屿", date: "2026-12-05", dur: "03:33", phase: "公测开服实况", note: "5号实测点位地图；小罐岛龙血树改牛油果树；当天第2次上岛为友邻相遇特殊岛（临时覆盖原岛）。" },
+      { bv: "BV1aVkxzmEVW", title: "【星布谷地】首日总结别遗漏！可完成事项清单！明日开荒注意避坑", date: "2026-12-04", dur: "04:27", phase: "公测开服实况", note: "首日总结与避坑；图鉴党每日买第1套衣服。" },
+      { bv: "BV1ofkpzJEid", title: "【星布谷地】公测第二天新内容抢先看！星海旅行！种植升级避坑", date: "2026-12-04", dur: "01:43", phase: "公测开服实况", note: "超出当前问田等级上限的作物收获不继承；鲜花可4好友浇水。" },
+      { bv: "BV147kHzbEtE", title: "【星布谷地】成为做饭高手！首日必看烹饪攻略！ 目标全菜谱收集", date: "2026-12-04", dur: "03:05", phase: "公测开服实况", note: "首日极限烹饪4级；冲7级需4道熟练菜，第5天前别乱解锁太多新菜谱。" },
+      { bv: "BV1EKkrzBEoC", title: "【星布谷地】开荒每日必做！日常待办清单~开局选禾夏/塔法最大区别", date: "2026-12-03", dur: "05:06", phase: "公测保姆级指南", note: "优先采矿/陨星矿/树胶；禾夏vs塔法9大维度一图流对比。" },
+      { bv: "BV1nj1ezbETP", title: "【星布谷地】开荒必看！保姆级开荒指南-全方位玩法攻略（12P总合集）", date: "2026-12-02", dur: "75:25", phase: "公测保姆级指南", note: "12P全指南总合集母本（玩法/抽卡/经济/友邻/星海/烹饪/果王/鲜花/日程/露卡树/一图流/公测优化）。" },
+      { bv: "BV1jo18z1Emp", title: "世界等级提升攻略！保姆级开荒指南09【星布谷地预下载开启】", date: "2026-12-01", dur: "07:21", phase: "公测保姆级指南", note: "指南09：露卡树冲级方法与隐藏成就表。" },
+      { bv: "BV1XK1hzBEj7", title: "派蒙&星布谷地联动要来了？幕后纪录片【星布谷地预下载开启】", date: "2026-12-01", dur: "02:12", phase: "公测保姆级指南", note: "公布XBGD1204等6个公测兑换码与纪录片彩蛋。" },
+      { bv: "BV1Rv1SzhEo4", title: "【星布谷地】新手必看开荒焚诀！最全13张一图流干货！萌新答疑", date: "2026-11-30", dur: "02:41", phase: "公测保姆级指南", note: "集齐13张开荒一图流（含生物图鉴与花卉公式）。" },
+      { bv: "BV1Y31yzkE5B", title: "【星布谷地】全新公测超稀有焕彩果王攻略！如何规划种植思路？", date: "2026-11-30", dur: "04:31", phase: "公测保姆级指南", note: "公测新增「焕彩果王」及问田12级土地规划思路。" },
+      { bv: "BV18Q1MzzE7b", title: "【星布谷地】每天都有什么新功能？保姆级开荒指南08主线日程进度", date: "2026-11-29", dur: "04:38", phase: "公测保姆级指南", note: "指南08：确认沐雪季与季卡第8天(12.11)解锁且前置星海旅行。" },
+      { bv: "BV1z21NzLEm5", title: "【星布谷地】公测大量优化！新增焕彩果王！日常采集浇水减负", date: "2026-11-28", dur: "03:56", phase: "公测保姆级指南", note: "11.28官方优化：6格浇水、采集减负、月卡、6×6花圃无空位提醒。" },
+      { bv: "BV1D1ynzMEBv", title: "【星布谷地】深度解析如何杂交：速出金花攻略！保姆级开荒指南7", date: "2026-11-23", dur: "09:40", phase: "公测保姆级指南", note: "指南07：鲜花杂交深度机制，需四周留空。" },
+      { bv: "BV1a4yGzEEJT", title: "星布谷地梦幻果王攻略！保姆级开荒指南06 烹饪种植【种星如愿】", date: "2026-11-22", dur: "09:22", phase: "公测保姆级指南", note: "指南06：梦幻果王手把手教学+烹饪。" },
+      { bv: "BV1sjyazoEnb", title: "星布谷地保姆级开荒指南05 星海旅行篇：资源获取点位【种星如愿】", date: "2026-11-21", dur: "06:37", phase: "公测保姆级指南", note: "指南05：星海旅行全点位+种星如愿活动。" },
+      { bv: "BV1NPsp6KEbZ", title: "【星布谷地】保姆级开荒指南04 友邻伙伴篇：快速提升亲密度", date: "2026-11-15", dur: "09:01", phase: "公测保姆级指南", note: "指南04：友邻好感喜好与羁绊提升。" },
+      { bv: "BV1DEWM6vEQo", title: "【星布谷地】如何高效赚碎钱？保姆级开荒指南03 经济学概论", date: "2026-11-10", dur: "08:16", phase: "公测保姆级指南", note: "指南03：碎钱来源对比，生态屋首日开放/白色阿奇宝勘误。" },
+      { bv: "BV1TV4u6zEMQ", title: "【星布谷地】前瞻送的海哨有什么用？保姆级开荒指南02 抽卡氪金篇", date: "2026-11-03", dur: "09:10", phase: "公测保姆级指南", note: "指南02：海哨用法、抽卡代币永久不过期。" },
+      { bv: "BV1yy4c6LEuh", title: "破译星布谷地前瞻文本！春节任务&第十一位隐藏友邻纳蕾娜", date: "2026-11-02", dur: "03:58", phase: "公测保姆级指南", note: "前瞻隐藏文本破译：春节任务与水母少女纳蕾娜。" },
+      { bv: "BV1yJxx61E2Y", title: "【星布谷地】3个月一次大更新？焕彩外观优化！公测活动福利", date: "2026-11-01", dur: "02:04", phase: "公测保姆级指南", note: "季度大更新周期与焕彩个体优化。" },
+      { bv: "BV1WDxk6bEfY", title: "【星布谷地】公测PV逐帧介绍！染发、穿搭还有新优化？", date: "2026-11-01", dur: "06:46", phase: "公测保姆级指南", note: "公测PV逐帧解析（染发与穿搭）。" },
+      { bv: "BV15Lxe6HEiK", title: "【星布谷地】公测定档12月4日！保姆级开荒指南01 玩法介绍", date: "2026-10-30", dur: "05:30", phase: "公测保姆级指南", note: "指南01：公测定档12.4与全系统入门。" },
+      { bv: "BV1Cvpw6iEGy", title: "【星布谷地】全部九大隐藏成就！解锁攻略&加快露卡树升级", date: "2026-10-06", dur: "04:33", phase: "三测连接测试", note: "9个隐藏成就获取露卡瓶加速世界等级。" },
+      { bv: "BV1cCHr6rELd", title: "【星布谷地】“长草期”日常~39级半步巅峰满级种星人！", date: "2026-10-04", dur: "31:01", phase: "三测连接测试", note: "Lv.39日常实况与7友邻入驻演示。" },
+      { bv: "BV1UCam6cEPe", title: "【星布谷地】抽卡资源露芽！五大获取方式", date: "2026-10-02", dur: "04:49", phase: "三测连接测试", note: "露芽5大免费获取途径。" },
+      { bv: "BV14cao6DEx1", title: "【星布谷地】爆肝11天的36级肝帝！不吹不黑的三测优化建议", date: "2026-09-30", dur: "07:53", phase: "三测连接测试", note: "36级优化反馈与最新菜谱/花谱。" },
+      { bv: "BV1Maan69Eiv", title: "【星布谷地】满汉全席！八种奇迹盛宴获取方式~满熟练度发光料理", date: "2026-09-29", dur: "01:33", phase: "三测连接测试", note: "8种奇迹盛宴（低阶食材也能触发）。" },
+      { bv: "BV1aPah6XE3u", title: "【星布谷地】全网首个烹饪满级！爆肝八天的菜谱完整版！20w大别墅", date: "2026-09-27", dur: "02:20", phase: "三测连接测试", note: "8天烹饪满级与20万别墅展示。" },
+      { bv: "BV1sMhX6iEYv", title: "【星布谷地】种出梦幻果王！保姆级教程~终于攒够十五万买别墅！", date: "2026-09-26", dur: "04:00", phase: "三测连接测试", note: "梦幻果王实操与第2种帝王花红+红公式。" },
+      { bv: "BV12fag6sEkZ", title: "【星布谷地】旅行季卡解锁！90天大活动沐雪季开启", date: "2026-09-25", dur: "02:15", phase: "三测连接测试", note: "三测旧制季卡与¥40副卡接力回顾（公测已改为73天单/双人季卡，禁止第三方买副卡防退款扣露芽）。" },
+      { bv: "BV1zfaw6pEt6", title: "【星布谷地】种植学必修一：鲜花杂交导论！高阶紫色鲜花产出攻略", date: "2026-09-24", dur: "06:28", phase: "三测连接测试", note: "网格vs3行9格；纠正青百合自交出紫霞百合。" },
+      { bv: "BV1P1aF6sEF4", title: "【星布谷地】缔结挚友动画升级！仪式感满满", date: "2026-09-24", dur: "02:30", phase: "三测连接测试", note: "挚友仪式+寄售架，挚友上限5位。" },
+      { bv: "BV1QphW6YEfr", title: "【星布谷地】第四日内容汇总：15w碎钱别墅！星海旅行岛屿点位", date: "2026-09-23", dur: "04:41", phase: "三测连接测试", note: "15万别墅与星海点位。" },
+      { bv: "BV1X5hJ6pEew", title: "【星布谷地】经济学：深度分析如何高效刷取五万碎钱升级房屋", date: "2026-09-22", dur: "06:37", phase: "三测连接测试", note: "手工台家具固定1.2倍材料售价。" },
+      { bv: "BV1oUhk6tEJf", title: "【星布谷地】稀有鲜花杂交秘诀！五万碎钱新房 雪天天气", date: "2026-09-22", dur: "03:57", phase: "三测连接测试", note: "3种稀有杂交摆法与雪天天气。" },
+      { bv: "BV1Fthi6UErg", title: "【星布谷地】全网首发！焕彩金色max红鲑！超稀有个体", date: "2026-09-21", dur: "01:17", phase: "三测连接测试", note: "金max红鲑，焕彩白/紫/金三阶体系。" },
+      { bv: "BV1QWhv6aERU", title: "【星布谷地】能力升级解锁！星海旅行更新！第二日新内容汇总", date: "2026-09-21", dur: "02:36", phase: "三测连接测试", note: "三测Day2能力升级与星海更新。" },
+      { bv: "BV1V4ev63E5J", title: "【星布谷地】三测大量优化更新！首日体验报告", date: "2026-09-20", dur: "04:32", phase: "三测连接测试", note: "三测首日体验报告。" },
+      { bv: "BV1P4ei6cEo7", title: "【星布谷地】三测烹饪隐藏机制：菜谱开源！", date: "2026-09-20", dur: "01:22", phase: "三测连接测试", note: "首日菜谱及Lv.1–3菜品公开。" },
+      { bv: "BV1ehet6sELi", title: "【星布谷地】三测传火攻略！快速帮好友获得资格", date: "2026-09-19", dur: "02:27", phase: "三测连接测试", note: "三测传火教程与06:00刷新确认。" },
+      { bv: "BV1pjer6GEdk", title: "【星布谷地】三测开荒秘诀！实用技巧分享", date: "2026-09-17", dur: "09:59", phase: "三测连接测试", note: "三测开荒前置准备技巧。" },
+      { bv: "BV1Djo8BGEPt", title: "新功能堆肥！搜打撤解锁新区域！星布谷地第三日新内容汇总", date: "2026-04-23", dur: "03:29", phase: "二测", note: "二测Day3：堆肥桶与星海新区。" },
+      { bv: "BV1s5oHBkENk", title: "搜 打包 撤！星海旅行全面升级~星布谷地第二日新内容汇总", date: "2026-04-22", dur: "03:15", phase: "二测", note: "二测Day2：星海体能消耗大减。" },
+      { bv: "BV1rHdSB2EYE", title: "【星布谷地二测】首日大量全新内容：抽象AI，氪金系统&体验优化", date: "2026-04-21", dur: "05:38", phase: "二测", note: "二测首日：AI NPC与氪金体系雏形。" },
+      { bv: "BV1Rbd1BxE4m", title: "【星布谷地二测】AI全面升级！海龟汤主持人&拍卖师", date: "2026-04-21", dur: "01:06", phase: "二测", note: "星空街市AI主持人互动。" },
+      { bv: "BV1wvd2B3Efz", title: "【星布谷地二测】全流程实况 首测资深农民体验！每日进度更新", date: "2026-04-21", dur: "96:04", phase: "二测", note: "3P全流程长实况（捏脸/云果/阿奇宝/伊佐奇）。" },
+      { bv: "BV1NNoKBYET7", title: "【星布谷地】开荒秘诀！每日待办清单~开局星球如何选择？", date: "2026-04-20", dur: "05:41", phase: "二测", note: "二测前瞻终篇：待办与选星。" },
+      { bv: "BV1V1oNBjEQM", title: "【星布谷地】搜！打包！撤！最好玩的模式：星海旅行", date: "2026-04-20", dur: "04:32", phase: "二测", note: "二测前瞻03：星海旅行搜打撤。" },
+      { bv: "BV1QLdZBXESP", title: "【星布谷地】经济学必修一：如何高效赚碎钱？开荒必看！", date: "2026-04-19", dur: "09:43", phase: "二测", note: "二测前瞻02：货币与赚碎钱。" },
+      { bv: "BV1BqQ7B6Ebc", title: "【星布谷地】全角色介绍——好感提升攻略！首测经验分享", date: "2026-04-15", dur: "06:07", phase: "二测", note: "二测前瞻01：友邻与亲密度。" },
+      { bv: "BV1ot9WBfEnE", title: "【星布谷地】二测新角色介绍！老角色幻雪失踪？", date: "2026-04-02", dur: "02:16", phase: "二测", note: "二测新友邻前瞻与招募提醒。" },
+      { bv: "BV13h1oBtEQb", title: "「星布谷地」第三天新玩法！水族馆 杂交小麦 炒期菜 地形改造", date: "2025-11-09", dur: "02:07", phase: "一测首测", note: "首测Day3-4：万象馆/炒期菜+50%/载具9级。" },
+      { bv: "BV1kj1SB9EUD", title: "「星布谷地」最有趣的玩法第二天才解锁？抢光整个地图！", date: "2025-11-08", dur: "02:18", phase: "一测首测", note: "首测Day2：星海旅行先摸问号。" },
+      { bv: "BV1Sn23BhE6A", title: "「星布谷地」首日体验报告！今天去好友家偷菜了么？", date: "2025-11-07", dur: "02:17", phase: "一测首测", note: "首测首日抓虫钓鱼体验。" },
+      { bv: "BV1Cx2TBrEr5", title: "星布谷地！治好了我多年的社恐", date: "2025-11-07", dur: "01:02", phase: "一测首测", note: "首测首期：联机传花社交。" }
+    ];
+
+    // ================= 2. 持久化状态 =================
+    const STORE_DAILY = "pp_v126_daily_24";
+    const STORE_PITFALL = "pp_v126_pitfalls_10";
+    let dailyState = {};
+    let pitfallState = {};
+    try { dailyState = JSON.parse(localStorage.getItem(STORE_DAILY) || "{}"); } catch (e) {}
+    try { pitfallState = JSON.parse(localStorage.getItem(STORE_PITFALL) || "{}"); } catch (e) {}
+
+    function showToast(msg) {
+      const t = document.getElementById("global-toast");
+      t.textContent = msg;
+      t.style.opacity = "1";
+      setTimeout(() => { t.style.opacity = "0"; }, 1800);
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      showToast("已复制：" + txt);
+    }
+
+    // ================= 3. 标签切换 =================
+    function switchTab(tabKey) {
+      document.querySelectorAll(".tab-nav-btn").forEach(btn => {
+        btn.setAttribute("aria-selected", btn.getAttribute("data-tab") === tabKey ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      const target = document.getElementById("panel-" + tabKey);
+      if (target) target.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ================= 4. Tab 1 测一测与避坑 =================
+    const quizChoices = [null, null, null];
+    function pickQuiz(idx, val) {
+      quizChoices[idx] = val;
+      ["hexia", "tafa"].forEach(opt => {
+        const el = document.getElementById(`q-${idx}-${opt}`);
+        if (opt === val) {
+          el.className = opt === "hexia"
+            ? "q-btn px-2.5 py-2 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 font-bold cursor-pointer text-left"
+            : "q-btn px-2.5 py-2 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-800 font-bold cursor-pointer text-left";
+        } else {
+          el.className = "q-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 font-medium cursor-pointer text-left";
+        }
+      });
+      renderQuizResult();
+    }
+
+    function resetQuiz() {
+      for (let i = 0; i < 3; i++) {
+        quizChoices[i] = null;
+        ["hexia", "tafa"].forEach(opt => {
+          document.getElementById(`q-${i}-${opt}`).className = "q-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium cursor-pointer text-left";
+        });
+      }
+      renderQuizResult();
+    }
+
+    function renderQuizResult() {
+      const box = document.getElementById("quiz-result");
+      const picked = quizChoices.filter(Boolean);
+      if (picked.length === 0) {
+        box.innerHTML = `<div class="font-bold text-indigo-700">👆 点击上方 3 个偏好选项，立即生成你的专属落脚建议</div><div class="text-slate-500 mt-1">无论选哪个，第2天星海旅行开启后均可互通获取另一星系花木与种子！提示：星球名为词库随机组合且<strong>确认后永久无法修改</strong>（起名犹豫超 72 小时还会触发隐藏趣味彩蛋）。</div>`;
+        return;
+      }
+      const hCount = picked.filter(v => v === "hexia").length;
+      const tCount = picked.filter(v => v === "tafa").length;
+      if (hCount >= tCount) {
+        box.innerHTML = `<div class="font-bold text-emerald-700">🌿 推荐开局选择：【禾夏星系】（契合度 ${hCount}/3）</div><div class="text-slate-600 mt-1">绿色田园平原与江南水系！开局自带「云果+伊佐奇」，特产水稻与月季/百合/雏菊；第2天即可坐船去塔法拿芒果、向日葵与帝王花！</div>`;
+      } else {
+        box.innerHTML = `<div class="font-bold text-amber-700">☀️ 推荐开局选择：【塔法星系】（契合度 ${tCount}/3）</div><div class="text-slate-600 mt-1">金色草原与砂岩旷野！开局自带「云果+萨飞里」，特产辣椒与向日葵/帝王花/朱顶红；芒果树掉热木前期正好囤备用！</div>`;
+      }
+    }
+
+    function renderPitfalls() {
+      let memCount = 0;
+      const grid = document.getElementById("pitfalls-grid");
+      grid.innerHTML = PITFALLS.map(p => {
+        const mem = !!pitfallState[p.no];
+        if (mem) memCount++;
+        return `
+          <div onclick="togglePitfall('${p.no}')" class="p-3.5 rounded-xl border transition-colors cursor-pointer ${mem ? 'bg-emerald-50/70 border-emerald-300' : 'bg-rose-50/35 border-rose-100 hover:border-rose-300'}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-bold ${mem ? 'text-emerald-700' : 'text-rose-700'}">避坑 ${p.no}</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${mem ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-600'}">${mem ? '✓ 已熟记' : '必看预警'}</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900 mb-1">${p.title}</div>
+            <p class="text-xs text-slate-600 leading-relaxed">${p.desc}</p>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("pitfall-count").textContent = `${memCount}/10`;
+    }
+
+    function togglePitfall(no) {
+      pitfallState[no] = !pitfallState[no];
+      try { localStorage.setItem(STORE_PITFALL, JSON.stringify(pitfallState)); } catch (e) {}
+      renderPitfalls();
+    }
+    renderPitfalls();
+
+    // ================= 5. Tab 2 每日 24 项打卡 & 时间轴 =================
+    function renderDailyChecklist() {
+      const groups = {};
+      let done = 0;
+      CHECKLIST_ITEMS.forEach(item => {
+        if (!groups[item.group]) groups[item.group] = [];
+        groups[item.group].push(item);
+        if (dailyState[item.id]) done++;
+      });
+
+      const pct = Math.round((done / CHECKLIST_ITEMS.length) * 100);
+      document.getElementById("hdr-check-count").textContent = `${done}/${CHECKLIST_ITEMS.length}`;
+      document.getElementById("daily-prog-label").textContent = `${done} / ${CHECKLIST_ITEMS.length} (${pct}%)`;
+      document.getElementById("daily-prog-bar").style.width = `${pct}%`;
+
+      document.getElementById("daily-groups-grid").innerHTML = Object.entries(groups).map(([grpTitle, items]) => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="font-bold text-sm text-slate-800 border-b border-slate-200 pb-2">${grpTitle}</div>
+          <div class="space-y-2">
+            ${items.map(it => {
+              const ck = !!dailyState[it.id];
+              return `
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border ${ck ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200'} cursor-pointer hover:border-indigo-300 transition-colors">
+                  <input type="checkbox" ${ck ? "checked" : ""} onchange="toggleDaily('${it.id}')" class="mt-0.5 w-4 h-4 accent-emerald-600 shrink-0 cursor-pointer" />
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5">
+                      <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-xs font-medium">${it.tag}</span>
+                      <span class="text-xs font-bold ${ck ? 'line-through text-slate-400' : 'text-slate-900'}">${it.title}</span>
+                    </div>
+                    <div class="text-xs text-slate-500 mt-0.5">${it.desc}</div>
+                  </div>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleDaily(id) {
+      dailyState[id] = !dailyState[id];
+      try { localStorage.setItem(STORE_DAILY, JSON.stringify(dailyState)); } catch (e) {}
+      renderDailyChecklist();
+    }
+
+    function resetDailyChecklist() {
+      dailyState = {};
+      try { localStorage.setItem(STORE_DAILY, JSON.stringify(dailyState)); } catch (e) {}
+      renderDailyChecklist();
+      showToast("已重置今日 24 项打卡进度");
+    }
+    renderDailyChecklist();
+
+    function selectTimeline(key) {
+      document.querySelectorAll(".tl-btn").forEach(b => {
+        b.className = b.getAttribute("data-tl") === key
+          ? "tl-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium cursor-pointer"
+          : "tl-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium cursor-pointer";
+      });
+      const d = TIMELINE_DATA[key];
+      document.getElementById("timeline-content").innerHTML = `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="text-sm font-bold text-slate-900">${d.title}</div>
+          <ol class="list-decimal pl-4 space-y-1.5 text-slate-600">
+            ${d.notes.map(n => `<li>${n}</li>`).join("")}
+          </ol>
+        </div>
+      `;
+    }
+    selectTimeline("d1");
+
+    // ================= 6. Tab 3 种植 · 13花48配方 · 24星蓝图 =================
+    function setFarmMode(mode) {
+      document.querySelectorAll(".fm-btn").forEach(b => {
+        b.className = b.getAttribute("data-fm") === mode
+          ? "fm-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium cursor-pointer"
+          : "fm-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium cursor-pointer";
+      });
+      const cfg = FARM_MODES[mode];
+      const grid = document.getElementById("farm-grid");
+      grid.style.gridTemplateColumns = `repeat(${cfg.cols}, minmax(0, 1fr))`;
+      grid.innerHTML = cfg.cells.map(c => `<div class="grid-cell rounded-xl border border-slate-200 flex items-center justify-center text-xs text-center p-1 shadow-xs ${c.cls}">${c.label}</div>`).join("");
+      document.getElementById("farm-legend").innerHTML = cfg.legend.map(l => `<span class="px-2 py-0.5 rounded bg-white border border-slate-200">${l}</span>`).join("");
+      document.getElementById("farm-explain").innerHTML = cfg.explain.map(e => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-600">${e}</div>`).join("");
+    }
+    setFarmMode("abundant");
+
+    let activeFlowerCat = "all";
+    const FLOWER_CATS = [
+      { key: "all", label: "全部 13 种 (48配方)" },
+      { key: "初始常驻", label: "初始常驻 6 种 (最高紫)" },
+      { key: "星海花", label: "星海花 6 种 (4种可出金★)" },
+      { key: "沐雪季限定", label: "沐雪季限定 1 种 (可出金★)" }
+    ];
+    function setFlowerCat(k) {
+      activeFlowerCat = k;
+      renderFlowerCats();
+      renderFlowers();
+    }
+    function renderFlowerCats() {
+      document.getElementById("flower-cat-btns").innerHTML = FLOWER_CATS.map(c =>
+        `<button type="button" onclick="setFlowerCat('${c.key}')" class="px-2.5 py-1 rounded-lg border text-xs font-medium cursor-pointer ${activeFlowerCat === c.key ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">${c.label}</button>`
+      ).join("");
+    }
+    function renderFlowers() {
+      const tierCls = t => t === "金色" ? "bg-amber-100 text-amber-800 border border-amber-300 font-bold" : (t === "紫色" ? "bg-purple-100 text-purple-700 border border-purple-200 font-semibold" : "bg-sky-100 text-sky-700 border border-sky-200");
+      const list = FLOWERS.filter(f => activeFlowerCat === "all" || f.cat === activeFlowerCat);
+      document.getElementById("flowers-grid").innerHTML = list.map(f => `
+        <div class="p-3 rounded-xl border space-y-1.5 ${f.canGold ? 'bg-amber-50/40 border-amber-200' : 'bg-slate-50 border-slate-200'}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-sm text-slate-900">${f.name}</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded-full ${f.canGold ? 'bg-amber-100 text-amber-800' : 'bg-indigo-50 text-indigo-600'}">${f.shop}</span>
+          </div>
+          ${f.colors ? `<div class="text-[11px] font-medium px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">🌱 岛屿原色：${f.colors}</div>` : ''}
+          <ul class="space-y-1 text-slate-600">
+            ${f.steps.map(s => `<li class="flex items-center justify-between gap-1.5"><span>• ${s.combo} → <strong class="text-slate-800">${s.result}</strong></span><span class="shrink-0 px-1.5 py-0.5 rounded text-[11px] ${tierCls(s.tier)}">${s.tier}</span></li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+    renderFlowerCats();
+    renderFlowers();
+
+    const BP_CATS = [["all", "全部 (24)"], ["马齿苋金花", "大花马齿苋速出金花 (10)"], ["常驻星蓝图", "常驻通用模型 (14)"]];
+    let activeBpCat = "all";
+    function setBpCat(c) { activeBpCat = c; renderBpCats(); renderBlueprints(); }
+    function renderBpCats() {
+      document.getElementById("bp-cat-btns").innerHTML = BP_CATS.map(([k, l]) => `<button type="button" onclick="setBpCat('${k}')" class="px-2.5 py-1 rounded-lg border text-xs font-medium cursor-pointer ${activeBpCat === k ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">${l}</button>`).join("");
+    }
+    function renderBlueprints() {
+      const list = FLOWER_BLUEPRINTS.filter(bp => activeBpCat === "all" || bp.cat === activeBpCat);
+      document.getElementById("flower-blueprints-grid").innerHTML = list.map(bp => `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold shrink-0 ${bp.type === '花苞' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${bp.type}</span>
+              <span class="font-bold text-slate-900 truncate">${bp.name}</span>
+            </div>
+            <code class="font-mono text-xs text-indigo-600 block truncate mt-0.5">${bp.code}</code>
+          </div>
+          <button type="button" onclick="copyText('${bp.code}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 font-medium text-slate-700 cursor-pointer">复制</button>
+        </div>
+      `).join("");
+    }
+    renderBpCats();
+    renderBlueprints();
+
+    document.getElementById("flower-qa-grid").innerHTML = FLOWER_QA_TIPS.map(q => `
+      <div class="p-3 rounded-xl bg-amber-50/50 border border-amber-200/80 space-y-1 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-slate-900">${q.title}</span>
+          <span class="px-1.5 py-0.5 rounded bg-white border border-amber-200 text-amber-800 font-medium shrink-0">${q.tag}</span>
+        </div>
+        <div class="text-slate-600 leading-relaxed">${q.detail}</div>
+      </div>
+    `).join("");
+
+    document.getElementById("dyes-list").innerHTML = FLOWER_DYES.map(d => `
+      <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+        <div class="font-bold text-slate-900">${d.color}</div>
+        <div class="text-slate-500 mt-0.5">${d.desc}</div>
+      </div>
+    `).join("");
+
+    // ================= 7. Tab 4 全菜谱检索 (164道) =================
+    function renderRecipes() {
+      const q = document.getElementById("r-search").value.trim().toLowerCase();
+      const cat = document.getElementById("r-cat").value;
+      const tool = document.getElementById("r-tool").value;
+      const flt = document.getElementById("r-filter").value;
+
+      const list = RECIPES.filter(r => {
+        if (cat !== "all" && r.cat !== cat && !r.tag.includes(cat)) return false;
+        if (tool !== "all" && !r.tool.includes(tool)) return false;
+        if (flt === "money" && !r.tag.includes("money")) return false;
+        if (flt === "buff" && !r.tag.includes("buff")) return false;
+        if (flt === "high" && r.stam < 100) return false;
+        if (q && !(r.name + r.ing + r.tool + r.cat + r.tag).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById("recipe-stats").textContent = `当前筛选出 ${list.length} / ${RECIPES.length} 道烹饪配方（已同步 BWIKI 12.11 & 小铭 12.11 v1.0 全9级+秘制图鉴）`;
+      document.getElementById("recipes-grid").innerHTML = list.length ? list.map(r => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-xs sm:text-sm text-slate-900 truncate" title="${r.name}">${r.name}</span>
+            <span class="shrink-0 px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 text-xs font-semibold">${r.cat}</span>
+          </div>
+          <div class="text-xs text-slate-500">食材：<span class="text-slate-800 font-medium">${r.ing}</span></div>
+          <div class="flex items-center justify-between text-xs pt-0.5 gap-1">
+            <span class="text-slate-500 shrink-0">${r.tool} · 力气 +${r.stam}</span>
+            <span class="text-emerald-600 font-medium truncate text-right" title="${r.tag.replace(/money|high|buff/g, '').trim()}">${r.tag.replace(/money|high|buff/g, "").trim()}</span>
+          </div>
+        </div>
+      `).join("") : `<div class="col-span-full py-10 text-center text-xs text-slate-400">未找到匹配的菜谱</div>`;
+    }
+    ["r-search", "r-cat", "r-tool", "r-filter"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderRecipes);
+      document.getElementById(id).addEventListener("change", renderRecipes);
+    });
+    renderRecipes();
+
+    // ================= 8. Tab 5 星海旅行 v4.0 地图 =================
+    const M_QUICK = ["丰饶宝箱", "丰饶创想卡", "沐雪挂画", "专属生物", "星屿解谜", "冰凌花", "大花马齿苋", "蓝莓", "迎客松", "龙血树", "火龙果", "银杏树", "竹子", "大蒜", "仙人掌", "牛油果", "芒果", "杉树", "风铃草", "紫罗兰", "小丽花", "美人蕉", "百子莲", "海岸生物"];
+    let activeMTag = "";
+    function setMTag(t) {
+      activeMTag = t;
+      renderMTags();
+      renderIslands();
+    }
+    function renderMTags() {
+      const special = {
+        "丰饶宝箱": ["🎁 丰饶宝箱(36)", "bg-amber-50 text-amber-700 border-amber-200 font-semibold"],
+        "丰饶创想卡": ["📜 丰饶创想卡(32)", "bg-indigo-50 text-indigo-700 border-indigo-200 font-semibold"],
+        "沐雪挂画": ["🖼️ 沐雪挂画(8)", "bg-sky-50 text-sky-700 border-sky-200 font-semibold"],
+        "专属生物": ["🐟 专属生物", "bg-emerald-50 text-emerald-700 border-emerald-200 font-semibold"],
+        "星屿解谜": ["🧩 星屿解谜(11)", "bg-purple-50 text-purple-700 border-purple-200 font-semibold"]
+      };
+      document.getElementById("m-tags").innerHTML =
+        `<button type="button" onclick="setMTag('')" class="px-2.5 py-1 rounded-lg border text-xs cursor-pointer ${activeMTag === '' ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">全部资源</button>` +
+        M_QUICK.map(t => {
+          const sp = special[t];
+          const label = sp ? sp[0] : t;
+          const idleCls = sp ? sp[1] : 'bg-slate-50 text-slate-700 border-slate-200';
+          return `<button type="button" onclick="setMTag('${t}')" class="px-2.5 py-1 rounded-lg border text-xs cursor-pointer ${activeMTag === t ? 'bg-indigo-600 text-white border-indigo-600' : idleCls}">${label}</button>`;
+        }).join("");
+    }
+    function renderIslands() {
+      const z = document.getElementById("m-zone").value;
+      const specialTags = ["丰饶宝箱", "丰饶创想卡", "沐雪挂画", "专属生物", "星屿解谜"];
+      const list = ISLANDS.filter(i => {
+        if (z !== "all" && i.zone !== z) return false;
+        if (!activeMTag) return true;
+        if (activeMTag === "丰饶宝箱") return !!i.chest;
+        if (activeMTag === "丰饶创想卡") return !!i.hasCard;
+        if (activeMTag === "沐雪挂画") return !!i.card;
+        if (activeMTag === "专属生物") return !!i.excl;
+        if (activeMTag === "星屿解谜") return !!i.puzzle;
+        return i.items.some(it => it.includes(activeMTag)) ||
+          (i.chest && i.chest.includes(activeMTag)) ||
+          (i.card && i.card.includes(activeMTag)) ||
+          (i.excl && i.excl.includes(activeMTag)) ||
+          (i.puzzle && i.puzzle.includes(activeMTag));
+      });
+      document.getElementById("m-grid").innerHTML = list.map(i => `
+        <div class="p-3 rounded-xl border space-y-1.5 ${i.card ? 'bg-sky-50/35 border-sky-200' : (i.hasCard ? 'bg-amber-50/35 border-amber-200' : 'bg-slate-50 border-slate-200')}">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="font-bold text-xs sm:text-sm text-slate-900 truncate">${i.name}</span>
+              ${i.adv ? '<span class="px-1.5 py-0.5 rounded bg-fuchsia-100 text-fuchsia-700 text-[11px] font-bold shrink-0">进阶</span>' : ''}
+            </div>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-500 text-xs shrink-0">${i.zone}</span>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            ${i.items.map(it => {
+              const hit = activeMTag && !specialTags.includes(activeMTag) && it.includes(activeMTag);
+              return `<span class="px-1.5 py-0.5 rounded text-xs ${hit ? 'bg-indigo-600 text-white font-bold' : 'bg-white border border-slate-200 text-slate-600'}">${it}</span>`;
+            }).join("")}
+          </div>
+          ${i.chest ? `<div class="p-2 rounded-lg bg-amber-100/70 border border-amber-200 text-xs text-amber-900 font-medium">🎁 丰饶宝箱(仅1次)：${i.chest}</div>` : ""}
+          ${i.excl ? `<div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-medium">🐟 岛屿专属生物：${i.excl}</div>` : ""}
+          ${i.puzzle ? `<div class="p-2 rounded-lg bg-purple-50 border border-purple-200 text-xs text-purple-900 font-medium">🧩 萝卜解谜：${i.puzzle}</div>` : ""}
+          ${i.note ? `<div class="text-xs text-rose-600 font-medium pt-0.5">⚠️ ${i.note}</div>` : ""}
+        </div>
+      `).join("");
+    }
+    document.getElementById("m-zone").addEventListener("change", renderIslands);
+    renderMTags();
+    renderIslands();
+
+    // ================= 9. Tab 6 友邻送礼 · 升级材料 · 羁绊 =================
+    const GIFT_TAGS = ["苹果", "杂草", "鱼", "海鲜", "甲虫", "金属", "塑料", "水果", "木制", "黑色", "白色", "辣椒"];
+    function pickGiftTag(tag) {
+      document.getElementById("gift-search").value = tag;
+      renderGiftReverse();
+    }
+    document.getElementById("gift-quick-tags").innerHTML = GIFT_TAGS.map(t =>
+      `<button type="button" onclick="pickGiftTag('${t}')" class="px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-indigo-50 border border-slate-200 text-slate-700 text-xs cursor-pointer">${t}</button>`
+    ).join("");
+
+    function renderGiftReverse() {
+      const q = document.getElementById("gift-search").value.trim().toLowerCase();
+      const box = document.getElementById("gift-reverse-result");
+      if (!q) {
+        box.innerHTML = `<div class="col-span-full p-3 rounded-xl bg-indigo-50/60 border border-indigo-100 text-indigo-700">👆 点击上方快捷标签或输入道具名，实时对比「最爱 / 喜好 / 拒收退回」友邻名单（送礼记得先用礼物纸包装+1亲密！）</div>`;
+        return;
+      }
+      const favHits = NEIGHBORS.filter(n => n.fav.toLowerCase().includes(q));
+      const likeHits = NEIGHBORS.filter(n => n.like.toLowerCase().includes(q));
+      const hateHits = NEIGHBORS.filter(n => n.hate.toLowerCase().includes(q));
+      box.innerHTML = `
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+          <div class="font-bold text-emerald-700">💚 最爱该物品（高加成）</div>
+          <div class="text-slate-700">${favHits.length ? favHits.map(n => n.name.split("（")[0]).join("、") : "暂无直接匹配"}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 space-y-1">
+          <div class="font-bold text-sky-700">💙 喜好该分类/颜色</div>
+          <div class="text-slate-700">${likeHits.length ? likeHits.map(n => n.name.split("（")[0]).join("、") : "暂无直接匹配"}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
+          <div class="font-bold text-rose-700">🚫 反感会退回（避坑！）</div>
+          <div class="text-slate-700">${hateHits.length ? hateHits.map(n => n.name.split("（")[0]).join("、") : "无人反感此项"}</div>
+        </div>
+      `;
+    }
+    document.getElementById("gift-search").addEventListener("input", renderGiftReverse);
+    renderGiftReverse();
+
+    document.getElementById("neighbors-grid").innerHTML = NEIGHBORS.map(n => `
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-1.5">
+          <span class="font-bold text-sm text-slate-900">${n.name}</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-600 font-medium">🎂 ${n.bday}</span>
+            <span class="text-indigo-600 font-medium">${n.loc}</span>
+          </div>
+        </div>
+        <div><strong class="text-emerald-700">最爱：</strong><span class="text-slate-800">${n.fav}</span></div>
+        <div><strong class="text-slate-600">喜好：</strong><span class="text-slate-600">${n.like}</span></div>
+        <div><strong class="text-rose-600">反感：</strong><span class="text-slate-500">${n.hate}</span></div>
+        ${n.func ? `<div><strong class="text-indigo-700">专属功能：</strong><span class="text-slate-700">${n.func}</span></div>` : ''}
+      </div>
+    `).join("");
+
+    document.getElementById("house-upgrades-grid").innerHTML = HOUSE_UPGRADES.map(h => `
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-slate-900 text-sm">${h.name}</span>
+          <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-indigo-600 font-medium">${h.zone}</span>
+        </div>
+        <div class="text-slate-600">所需材料：<strong class="text-slate-900">${h.mats}</strong></div>
+      </div>
+    `).join("");
+
+    document.getElementById("intimacy-grid").innerHTML = INTIMACY_LEVELS.map(lv => `
+      <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 font-bold">Lv.${lv.lv}</span>
+          <span class="font-semibold text-slate-700">${lv.stage}</span>
+        </div>
+        <span class="text-slate-900 font-medium text-right">${lv.unlock}</span>
+      </div>
+    `).join("");
+
+    document.getElementById("bonds-grid").innerHTML = COMPANION_BONDS.map(b => `
+      <div class="p-3 rounded-xl bg-indigo-50/50 border border-indigo-100 space-y-1 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-slate-900">${b.name} · ${b.skill}</span>
+          <span class="text-indigo-600 font-medium">6级定居强化</span>
+        </div>
+        <div class="text-slate-600"><strong>同行效果：</strong>${b.effect}</div>
+        <div class="text-slate-600"><strong>6级定居：</strong>${b.settle}</div>
+      </div>
+    `).join("");
+
+    document.getElementById("affinity-points-grid").innerHTML = AFFINITY_POINTS.map(a => `
+      <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-slate-900">${a.action}</span>
+          <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 font-bold shrink-0">${a.pts}</span>
+        </div>
+        <div class="text-slate-600 leading-relaxed">${a.note}</div>
+      </div>
+    `).join("");
+
+    document.getElementById("habitat-req-grid").innerHTML = HABITAT_REQUIREMENTS.map(h => `
+      <div class="p-3 rounded-xl bg-emerald-50/40 border border-emerald-200/80 space-y-1 text-xs">
+        <div class="flex items-center justify-between gap-2 border-b border-emerald-100 pb-1">
+          <span class="font-bold text-slate-900">${h.neighbor}</span>
+          <span class="text-emerald-700 font-semibold truncate">${h.habitat}</span>
+        </div>
+        <div class="text-slate-700 leading-relaxed"><strong>家具清单：</strong>${h.items}</div>
+        ${h.tip ? `<div class="text-amber-700 bg-amber-50/80 rounded px-1.5 py-0.5">💡 ${h.tip}</div>` : ''}
+      </div>
+    `).join("");
+
+    // ================= 10. Tab 7 兑换码 & 83期视频 =================
+    let activeRedeemSrv = "cn";
+    function setRedeemServer(srv) {
+      activeRedeemSrv = srv;
+      const cnBtn = document.getElementById("redeem-srv-cn");
+      const glBtn = document.getElementById("redeem-srv-global");
+      cnBtn.className = srv === "cn"
+        ? "px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-semibold cursor-pointer"
+        : "px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-medium cursor-pointer";
+      glBtn.className = srv === "global"
+        ? "px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-semibold cursor-pointer"
+        : "px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-medium cursor-pointer";
+      const list = REDEEM_CODES[srv] || [];
+      document.getElementById("build-codes-grid").innerHTML = list.map(c => `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <code class="font-mono font-bold text-indigo-600">${c.code}</code>
+            <div class="text-slate-500 truncate mt-0.5" title="${c.reward}">${c.reward}</div>
+          </div>
+          <button type="button" onclick="copyText('${c.code}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 font-medium text-slate-700 cursor-pointer">复制</button>
+        </div>
+      `).join("");
+    }
+    setRedeemServer("cn");
+
+    function renderVideos() {
+      const q = document.getElementById("v-search").value.trim().toLowerCase();
+      const ph = document.getElementById("v-phase").value;
+      const list = VIDEOS.filter(v => (ph === "all" || v.phase === ph) && (!q || (v.title + v.bv + v.note + v.phase).toLowerCase().includes(q)));
+      document.getElementById("v-stats").textContent = `当前筛选出 ${list.length} / ${VIDEOS.length} 期视频（公测攻略合集 32 期 + 往期系列 51 期 · 已同步至 2026-12-25）`;
+      document.getElementById("videos-grid").innerHTML = list.map(v => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <a href="https://www.bilibili.com/video/${v.bv}" target="_blank" rel="noopener" class="font-bold text-slate-900 hover:text-indigo-600 leading-snug">${v.title} ↗</a>
+            <span class="shrink-0 font-mono text-slate-400">${v.dur}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-slate-500">
+            <span class="px-1.5 py-0.5 rounded bg-indigo-50 border border-indigo-100 text-indigo-600 font-medium">${v.phase}</span>
+            <span>${v.date}</span>
+            <button type="button" onclick="copyText('${v.bv}')" class="font-mono text-indigo-600 hover:underline cursor-pointer">${v.bv} (复制)</button>
+          </div>
+          <div class="text-slate-600 leading-relaxed">${v.note}</div>
+        </div>
+      `).join("");
+    }
+    ["v-search", "v-phase"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderVideos);
+      document.getElementById(id).addEventListener("change", renderVideos);
+    });
+    renderVideos();
+  </script>
+</body>
+</html>
